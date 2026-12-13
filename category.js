@@ -1,25 +1,4 @@
-/* ---------- Category data ----------
-   Add products to a category's list like this:
-   { name: 'Boba the Giant Panda', img: 'image/panda.jpg', price: 1299, oldPrice: 1599 }
-   oldPrice is optional: when it's there the card shows a "Sale" badge.
-*/
-const CATEGORIES = {
-    bears:     { name: 'Bears',     subtitle: 'Big, cuddly and ready for bear hugs',  products: [] },
-    bunnies:   { name: 'Bunnies',   subtitle: 'Soft ears, softer hearts',             products: [] },
-    frogs:     { name: 'Frogs',     subtitle: 'Hop into something squishy',           products: [] },
-    dogs:      { name: 'Dogs',      subtitle: 'Loyal friends who never shed',         products: [] },
-    foxes:     { name: 'Foxes',     subtitle: 'Fluffy tails and sly little smiles',   products: [] },
-    cows:      { name: 'Cows',      subtitle: 'Simply udderly adorable',              products: [] },
-    axolotls:  { name: 'Axolotls',  subtitle: 'Smiley friends from the water',        products: [] },
-    capybaras: { name: 'Capybaras', subtitle: 'The chillest buddies around',          products: [] },
-    dinosaurs: { name: 'Dinosaurs', subtitle: 'Tiny roars, big cuddles',              products: [] },
-    whales:    { name: 'Whales',    subtitle: 'A whale of a hug',                     products: [] },
-    cats:      { name: 'Cats',      subtitle: 'Purr-fectly squishy companions',       products: [] },
-    pandas:    { name: 'Pandas',    subtitle: 'Black, white and lovable all over',    products: [] },
-    dragons:   { name: 'Dragons',   subtitle: 'Legendary levels of fluff',            products: [] }
-};
-
-const CURRENCY = '₱';
+/* Category data, prices and the product card live in products.js */
 
 /* ---------- Read the category from the address (?animal=bears) ---------- */
 const slug = new URLSearchParams(window.location.search).get('animal');
@@ -27,10 +6,6 @@ const category = CATEGORIES[slug];
 
 let currentSort = 'featured';
 let currentView = localStorage.getItem('plushies-grid-view') === 'compact' ? 'compact' : 'comfy';
-
-function formatPrice(n) {
-    return CURRENCY + Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
 
 /* ---------- Render ---------- */
 function renderProducts(animate) {
@@ -57,49 +32,7 @@ function renderProducts(animate) {
 
     grid.classList.remove('is-empty');
     products.forEach(function(p) {
-        const card = document.createElement('div');
-        card.className = 'product-card';
-        if (animate) card.classList.add('pop');
-
-        const imgWrap = document.createElement('div');
-        imgWrap.className = 'product-img';
-        const img = document.createElement('img');
-        img.src = p.img;
-        img.alt = p.name;
-        imgWrap.appendChild(img);
-
-        if (p.oldPrice && p.oldPrice > p.price) {
-            const badge = document.createElement('span');
-            badge.className = 'sale-badge';
-            badge.textContent = 'Sale';
-            imgWrap.appendChild(badge);
-        }
-
-        const name = document.createElement('span');
-        name.className = 'product-name';
-        name.textContent = p.name;
-
-        const price = document.createElement('div');
-        price.className = 'product-price';
-        price.textContent = formatPrice(p.price);
-        if (p.oldPrice && p.oldPrice > p.price) {
-            const old = document.createElement('s');
-            old.className = 'product-old-price';
-            old.textContent = formatPrice(p.oldPrice);
-            price.appendChild(old);
-        }
-
-        // Same Add to Cart / heart buttons (and confirmation pop-up) as the home page
-        const btnRow = document.createElement('div');
-        btnRow.className = 'grid-btn-row';
-        btnRow.appendChild(makeCartButton(p.name, p.img));
-        btnRow.appendChild(makeHeartButton(p.name, p.img));
-
-        card.appendChild(imgWrap);
-        card.appendChild(name);
-        card.appendChild(price);
-        card.appendChild(btnRow);
-        grid.appendChild(card);
+        grid.appendChild(buildProductCard(p, animate));
     });
 }
 

@@ -1,0 +1,274 @@
+/* ---------- Checkout page (checkout.html) ---------- */
+document.title = 'Checkout | Plushies Paradise -`♡´-';
+
+const form = document.getElementById('checkout-form');
+const layout = document.getElementById('checkout-layout');
+const emptyBox = document.getElementById('checkout-empty');
+let orderPlaced = false;
+
+/* ---------- Delivery and payment choices (from products.js) ---------- */
+function buildChoices(containerId, name, options, describe) {
+    const box = document.getElementById(containerId);
+    options.forEach(function(opt, i) {
+        const label = document.createElement('label');
+        label.className = 'choice';
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = name;
+        input.value = opt.id;
+        input.checked = i === 0;
+
+        const text = document.createElement('span');
+        text.className = 'choice-text';
+        const title = document.createElement('strong');
+        title.textContent = opt.name;
+        const detail = document.createElement('small');
+        detail.textContent = opt.detail;
+        text.appendChild(title);
+        text.appendChild(detail);
+
+        label.appendChild(input);
+        label.appendChild(text);
+
+        const extra = describe(opt);
+        if (extra) {
+            const side = document.createElement('span');
+            side.className = 'choice-extra';
+            side.textContent = extra;
+            label.appendChild(side);
+        }
+        box.appendChild(label);
+    });
+}
+
+buildChoices('shipping-options', 'shipping', SHIPPING_OPTIONS, function(opt) {
+    return opt.fee === 0 ? 'Free' : money(opt.fee);
+});
+buildChoices('payment-options', 'payment', PAYMENT_METHODS, function() { return ''; });
+
+function selectedOption(name, list) {
+    const checked = form.querySelector('input[name="' + name + '"]:checked');
+    return list.find(function(o) { return checked && o.id === checked.value; }) || list[0];
+}
+
+form.addEventListener('change', function(e) {
+    if (e.target.name === 'shipping') renderSummary();
+});
+
+/* ---------- Order summary ---------- */
+function renderSummary() {
+    if (orderPlaced) return; // keep the thank-you note showing
+    const lines = cartLines();
+    const isEmpty = lines.length === 0;
+    layout.hidden = isEmpty;
+    emptyBox.hidden = !isEmpty;
+    if (isEmpty) return;
+
+    const list = document.getElementById('summary-items');
+    list.innerHTML = '';
+    lines.forEach(function(line) {
+        const row = document.createElement('div');
+        row.className = 'summary-item';
+
+        const img = document.createElement('img');
+        img.src = line.item.img;
+        img.alt = '';
+
+        const info = document.createElement('div');
+        info.className = 'summary-item-info';
+        const name = document.createElement('span');
+        name.className = 'cart-name';
+        name.textContent = line.item.name;
+        const qty = document.createElement('span');
+        qty.className = 'cart-unit-price';
+        qty.textContent = line.price === null
+            ? 'Price unavailable'
+            : line.item.qty + ' × ' + money(line.price);
+        info.appendChild(name);
+        info.appendChild(qty);
+
+        const total = document.createElement('span');
+        total.className = 'summary-item-total';
+        total.textContent = line.total === null ? '—' : money(line.total);
+
+        row.appendChild(img);
+        row.appendChild(info);
+        row.appendChild(total);
+        list.appendChild(row);
+    });
+
+    const shipping = selectedOption('shipping', SHIPPING_OPTIONS);
+    const subtotal = cartSubtotal();
+    document.getElementById('summary-subtotal').textContent = money(subtotal);
+    document.getElementById('summary-shipping-label').textContent = 'Shipping (' + shipping.name + ')';
+    document.getElementById('summary-shipping').textContent = shipping.fee === 0 ? 'Free' : money(shipping.fee);
+    document.getElementById('summary-total').textContent = money(subtotal + shipping.fee);
+
+    const blocked = cartHasUnpricedItems();
+    const warning = document.getElementById('summary-warning');
+    warning.hidden = !blocked;
+    warning.textContent = blocked ? 'Some items no longer have a price. Remove them in your cart to place the order.' : '';
+    document.getElementById('place-order').disabled = blocked;
+}
+
+// keep the summary in step if the cart is changed from the cart pop-up on this page
+document.addEventListener('cartchange', renderSummary);
+
+/* ---------- Form checks ---------- */
+const CHECKS = {
+    name:     function(v) { return v.length >= 2 ? '' : 'Please enter your full name.'; },
+    phone:    function(v) {
+        const digits = v.replace(/[\s-]/g, '');
+        return /^(09\d{9}|\+639\d{9})$/.test(digits) ? '' : 'Enter a mobile number like 0917 123 4567.';
+    },
+    email:    function(v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'That email doesn’t look right.'; },
+    street:   function(v) { return v ? '' : 'Please enter your house/unit no. and street.'; },
+    barangay: function(v) { return v ? '' : 'Please enter your barangay.'; },
+    city:     function(v) { return v ? '' : 'Please enter your city or municipality.'; },
+    province: function(v) { return v ? '' : 'Please enter your province.'; },
+    zip:      function(v) { return /^\d{4}$/.test(v) ? '' : 'ZIP codes have 4 digits.'; }
+};
+
+function checkField(input) {
+    const check = CHECKS[input.name];
+    if (!check) return true;
+    const message = check(input.value.trim());
+    const field = input.closest('.field');
+    field.classList.toggle('invalid', !!message);
+    field.querySelector('.field-error').textContent = message;
+    return !message;
+}
+
+// re-check a field once the customer has fixed it
+form.addEventListener('input', function(e) {
+    if (e.target.closest('.field.invalid')) checkField(e.target);
+});
+form.addEventListener('focusout', function(e) {
+    if (CHECKS[e.target.name] && e.target.value) checkField(e.target);
+});
+
+/* ---------- Place order ---------- */
+function makeOrderNumber() {
+    const d = new Date();
+    const date = d.getFullYear().toString().slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    return 'PP-' + date + '-' + Math.floor(1000 + Math.random() * 9000);
+}
+
+// Sends the order to the Google Sheet receiver (see ORDER-SETUP.md).
+// text/plain keeps it a "simple" request, which Google Apps Script accepts from any website.
+async function sendOrder(order) {
+    const controller = new AbortController();
+    const timer = setTimeout(function() { controller.abort(); }, 20000);
+    try {
+        const res = await fetch(ORDER_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(order),
+            signal: controller.signal
+        });
+        const result = await res.json();
+        return result && result.ok ? result : null;
+    } catch (err) {
+        return null;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+// the same number is reused if the shopper has to press Place Order again,
+// so a retry after a slow connection shows up as the same order in your sheet
+let orderNumber = null;
+
+form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (cart.length === 0 || cartHasUnpricedItems()) return;
+
+    const inputs = Array.from(form.querySelectorAll('input[name], textarea[name]')).filter(function(i) { return CHECKS[i.name]; });
+    const results = inputs.map(checkField);
+    if (results.includes(false)) {
+        const firstBad = form.querySelector('.field.invalid input');
+        firstBad.focus();
+        firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        showToast('Please check the highlighted fields ♡');
+        return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    const shipping = selectedOption('shipping', SHIPPING_OPTIONS);
+    const payment = selectedOption('payment', PAYMENT_METHODS);
+    const subtotal = cartSubtotal();
+
+    const order = {
+        number: orderNumber || (orderNumber = makeOrderNumber()),
+        website: form.elements.website.value, // hidden spam trap, real shoppers leave it empty
+        placedAt: new Date().toISOString(),
+        customer: { name: data.name.trim(), phone: data.phone.trim(), email: (data.email || '').trim() },
+        address: {
+            street: data.street.trim(), barangay: data.barangay.trim(), city: data.city.trim(),
+            province: data.province.trim(), zip: data.zip.trim()
+        },
+        shipping: { id: shipping.id, name: shipping.name, fee: shipping.fee },
+        payment: { id: payment.id, name: payment.name },
+        notes: (data.notes || '').trim(),
+        items: cartLines().map(function(line) {
+            return { name: line.item.name, img: line.item.img, qty: line.item.qty, price: line.price, total: line.total };
+        }),
+        subtotal: subtotal,
+        total: subtotal + shipping.fee
+    };
+
+    const placeBtn = document.getElementById('place-order');
+    placeBtn.disabled = true;
+    placeBtn.textContent = 'Placing order…';
+
+    let sent = false;
+    if (ORDER_ENDPOINT) {
+        const result = await sendOrder(order);
+        if (!result) {
+            // keep the cart and the form so nothing is lost
+            placeBtn.disabled = false;
+            placeBtn.textContent = 'Place Order ♡';
+            showToast('Couldn’t place your order, please try again ♡');
+            const warning = document.getElementById('summary-warning');
+            warning.hidden = false;
+            warning.textContent = 'Your order didn\u2019t go through. Check your connection and try again, or message us at the contact details below.';
+            return;
+        }
+        sent = true;
+        order.number = result.number || order.number;
+    }
+    delete order.website;
+
+    // keep a copy in this browser (order history / confirmation page later)
+    const orders = loadList('plushies-orders');
+    orders.push(order);
+    localStorage.setItem('plushies-orders', JSON.stringify(orders));
+
+    // empty the cart
+    cart = [];
+    saveState();
+    updateHeaderButtons(true, false);
+
+    // confirmation pop-up
+    document.getElementById('order-number').textContent = order.number;
+    document.getElementById('order-message').textContent =
+        'Thank you, ' + order.customer.name.split(' ')[0] + '! Your total is ' + money(order.total) +
+        ' (' + payment.name + '). ' + payment.detail + '.';
+    const testNote = document.getElementById('order-test-note');
+    if (!sent) {
+        testNote.hidden = false;
+        testNote.textContent = 'Test mode: this order was saved on this device only and was not sent to the shop yet.';
+    }
+    orderPlaced = true;
+    layout.hidden = true;
+    document.getElementById('checkout-done-text').textContent =
+        'Your order number is ' + order.number + '. Keep it in case you need to contact us.';
+    document.getElementById('checkout-done').hidden = false;
+    document.querySelector('.category-banner h2').textContent = 'Order placed 𐙚';
+    document.querySelector('.category-banner .explore-subtitle i').textContent = 'We\u2019ll be in touch soon!';
+    showOverlay('order-overlay');
+});
+
+/* ---------- Start ---------- */
+renderSummary();

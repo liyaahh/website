@@ -15,19 +15,27 @@
         <body>
             <hr id="dash">
 
-             <div class="header-bar">
+             <div class="search-row">
+        <form class="search-bar" action="search.html" method="get" role="search">
+            <input type="search" name="q" class="search-input" placeholder="Search plushies..." aria-label="Search plushies" autocomplete="off">
+            <button type="submit" class="search-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                Search
+            </button>
+        </form>
+
+        <div class="header-buttons">
+            <button class="icon-btn" id="wishlist-btn" aria-label="View favorites"><span class="heart-icon">♡</span><span class="count-badge hidden" id="wishlist-count">0</span></button>
+            <button class="icon-btn" id="cart-btn">🛒 View Cart<span class="count-badge hidden" id="cart-count">0</span></button>
+        </div>
+    </div>
+
+    <div class="header-bar">
                 
     <h1 id="title" class="bouncy-title">Welcome to Plushies Paradise!</h1>
     
     <div id="toast"></div>
     
-    <div class="header-buttons">
-
-        <button class="icon-btn" id="wishlist-btn" aria-label="View favorites"><span class="heart-icon">♡</span><span class="count-badge hidden" id="wishlist-count">0</span></button>
-
-        <button class="icon-btn" id="cart-btn">🛒 View Cart<span class="count-badge hidden" id="cart-count">0</span></button>
-        
-    </div>
 </div>
              
     
@@ -50,55 +58,55 @@
 
         <div class="explore-track" id="explore-track">
             <a class="animal-item" data-animal="bears" href="category.html?animal=bears">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/bear.jpg" alt="Bear plushie"></div>
                 <span class="animal-name">Bears</span>
             </a>
             <a class="animal-item" data-animal="bunnies" href="category.html?animal=bunnies">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/bunny.jpg" alt="Bunny plushie"></div>
                 <span class="animal-name">Bunnies</span>
             </a>
             <a class="animal-item" data-animal="frogs" href="category.html?animal=frogs">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/frog.jpg" alt="Frog plushie"></div>
                 <span class="animal-name">Frogs</span>
             </a>
             <a class="animal-item" data-animal="dogs" href="category.html?animal=dogs">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/dog.jpg" alt="Dog plushie"></div>
                 <span class="animal-name">Dogs</span>
             </a>
             <a class="animal-item" data-animal="foxes" href="category.html?animal=foxes">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/fox.jpg" alt="Fox plushie"></div>
                 <span class="animal-name">Foxes</span>
             </a>
             <a class="animal-item" data-animal="cows" href="category.html?animal=cows">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/cow.jpg" alt="Cow plushie"></div>
                 <span class="animal-name">Cows</span>
             </a>
             <a class="animal-item" data-animal="axolotls" href="category.html?animal=axolotls">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/axolotl.jpg" alt="Axolotl plushie"></div>
                 <span class="animal-name">Axolotls</span>
             </a>
             <a class="animal-item" data-animal="capybaras" href="category.html?animal=capybaras">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/capybara.jpg" alt="Capybara plushie"></div>
                 <span class="animal-name">Capybaras</span>
             </a>
             <a class="animal-item" data-animal="dinosaurs" href="category.html?animal=dinosaurs">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/dinosaur.jpg" alt="Dinosaur plushie"></div>
                 <span class="animal-name">Dinosaurs</span>
             </a>
             <a class="animal-item" data-animal="whales" href="category.html?animal=whales">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/whale.jpg" alt="Whale plushie"></div>
                 <span class="animal-name">Whales</span>
             </a>
             <a class="animal-item" data-animal="cats" href="category.html?animal=cats">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/cat.jpg" alt="Cat plushie"></div>
                 <span class="animal-name">Cats</span>
             </a>
             <a class="animal-item" data-animal="pandas" href="category.html?animal=pandas">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/panda.jpg" alt="Panda plushie"></div>
                 <span class="animal-name">Pandas</span>
             </a>
             <a class="animal-item" data-animal="dragons" href="category.html?animal=dragons">
-                <div class="animal-square"><!-- add <img src="..."> here later --></div>
+                <div class="animal-square"><img src="image/dragon.jpg" alt="Dragon plushie"></div>
                 <span class="animal-name">Dragons</span>
             </a>
         </div>
@@ -217,8 +225,15 @@
             <h2>Your Cart 🛒</h2>
             <div id="cart-list" class="cart-list"></div>
             <div id="cart-summary" class="cart-summary">
-                <p id="cart-total"></p>
-                <button class="icon-btn modal-add-btn" onclick="clearCart()">Clear Cart</button>
+                <div class="cart-totals">
+                    <p id="cart-total"></p>
+                    <p class="cart-subtotal">Subtotal: <strong id="cart-subtotal"></strong></p>
+                    <p id="cart-note" class="cart-note"></p>
+                </div>
+                <div class="cart-actions">
+                    <button class="icon-btn modal-add-btn" onclick="clearCart()">Clear Cart</button>
+                    <a href="checkout.html" id="checkout-btn" class="icon-btn modal-add-btn checkout-btn">Checkout ♡</a>
+                </div>
             </div>
         </div>
     </div>
@@ -273,6 +288,7 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="products.js"></script>
         </body>
 
 

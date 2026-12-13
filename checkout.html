@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bago.css">
+    <link rel="icon" type="image/jpg" href="image/cute angelic my melody pfp♡✙ς.jpg">
+    <title>Plushies Paradise -`♡´-</title>
+</head>
+
+<body>
+    <hr id="dash">
+
+    <div class="search-row">
+        <form class="search-bar" action="search.html" method="get" role="search">
+            <input type="search" name="q" class="search-input" placeholder="Search plushies..." aria-label="Search plushies" autocomplete="off">
+            <button type="submit" class="search-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                Search
+            </button>
+        </form>
+
+        <div class="header-buttons">
+            <button class="icon-btn" id="wishlist-btn" aria-label="View favorites"><span class="heart-icon">♡</span><span class="count-badge hidden" id="wishlist-count">0</span></button>
+            <button class="icon-btn" id="cart-btn">🛒 View Cart<span class="count-badge hidden" id="cart-count">0</span></button>
+        </div>
+    </div>
+
+    <div class="header-bar">
+        <a href="bago.html" class="back-btn icon-btn">‹ Home</a>
+
+        <h1 id="title"><a href="bago.html" class="title-link">Plushies Paradise</a></h1>
+
+        <div id="toast"></div>
+
+    </div>
+
+    <hr id="dash">
+
+    <section class="category-banner">
+        <h2>Checkout 𐙚</h2>
+        <p class="explore-subtitle"><i>Almost yours! Fill in your details below</i></p>
+    </section>
+
+    <!-- shown when the cart is empty -->
+    <div id="checkout-empty" class="no-results" hidden>
+        <p class="no-results-title">Your cart is empty ₍ ᐢ.ˬ.ᐢ₎</p>
+        <p>Add some squishy friends before checking out.</p>
+        <a href="bago.html" class="icon-btn modal-add-btn checkout-btn">Browse plushies ♡</a>
+    </div>
+
+    <!-- stays on the page after the order is placed (behind the pop-up) -->
+    <div id="checkout-done" class="no-results" hidden>
+        <p class="no-results-title">Thank you for your order! ♡</p>
+        <p id="checkout-done-text"></p>
+        <a href="bago.html" class="icon-btn modal-add-btn checkout-btn">Continue shopping ♡</a>
+    </div>
+
+    <div id="checkout-layout" class="checkout-layout">
+        <form id="checkout-form" class="checkout-form" novalidate>
+            <!-- spam trap: hidden from people, bots fill it in -->
+            <input type="text" name="website" class="trap-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <section class="checkout-card">
+                <h3>1. Contact details</h3>
+                <div class="field-row">
+                    <label class="field">
+                        <span>Full name *</span>
+                        <input type="text" name="name" autocomplete="name" required>
+                        <small class="field-error"></small>
+                    </label>
+                    <label class="field">
+                        <span>Mobile number *</span>
+                        <input type="tel" name="phone" autocomplete="tel" placeholder="09XX XXX XXXX" required>
+                        <small class="field-error"></small>
+                    </label>
+                </div>
+                <label class="field">
+                    <span>Email <em>(optional, for order updates)</em></span>
+                    <input type="email" name="email" autocomplete="email">
+                    <small class="field-error"></small>
+                </label>
+            </section>
+
+            <section class="checkout-card">
+                <h3>2. Delivery address</h3>
+                <label class="field">
+                    <span>House / unit no. and street *</span>
+                    <input type="text" name="street" autocomplete="address-line1" required>
+                    <small class="field-error"></small>
+                </label>
+                <div class="field-row">
+                    <label class="field">
+                        <span>Barangay *</span>
+                        <input type="text" name="barangay" autocomplete="address-line2" required>
+                        <small class="field-error"></small>
+                    </label>
+                    <label class="field">
+                        <span>City / municipality *</span>
+                        <input type="text" name="city" autocomplete="address-level2" required>
+                        <small class="field-error"></small>
+                    </label>
+                </div>
+                <div class="field-row">
+                    <label class="field">
+                        <span>Province *</span>
+                        <input type="text" name="province" autocomplete="address-level1" required>
+                        <small class="field-error"></small>
+                    </label>
+                    <label class="field">
+                        <span>ZIP code *</span>
+                        <input type="text" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="4" required>
+                        <small class="field-error"></small>
+                    </label>
+                </div>
+            </section>
+
+            <section class="checkout-card">
+                <h3>3. Delivery method</h3>
+                <div id="shipping-options" class="choice-list"></div>
+            </section>
+
+            <section class="checkout-card">
+                <h3>4. Payment method</h3>
+                <div id="payment-options" class="choice-list"></div>
+            </section>
+
+            <section class="checkout-card">
+                <h3>5. Notes <em>(optional)</em></h3>
+                <label class="field">
+                    <span>Gift message or delivery instructions</span>
+                    <textarea name="notes" rows="3" maxlength="300"></textarea>
+                </label>
+            </section>
+        </form>
+
+        <aside class="checkout-card checkout-summary">
+            <h3>Order summary</h3>
+            <div id="summary-items" class="summary-items"></div>
+            <button type="button" class="summary-edit" onclick="openCart()">✎ Edit cart</button>
+            <div class="summary-line"><span>Subtotal</span><span id="summary-subtotal"></span></div>
+            <div class="summary-line"><span id="summary-shipping-label">Shipping</span><span id="summary-shipping"></span></div>
+            <div class="summary-line summary-total"><span>Total</span><span id="summary-total"></span></div>
+            <button type="submit" form="checkout-form" id="place-order" class="icon-btn modal-add-btn place-order-btn">Place Order ♡</button>
+            <p id="summary-warning" class="summary-warning" hidden></p>
+        </aside>
+    </div>
+
+    <!-- order placed -->
+    <div id="order-overlay" class="modal-overlay">
+        <div class="modal-box modal-box-confirm order-box" onclick="event.stopPropagation()">
+            <div class="modal-content">
+                <h2>Order placed! ♡</h2>
+                <p class="order-number">Order <strong id="order-number"></strong></p>
+                <p id="order-message"></p>
+                <p id="order-test-note" class="order-test-note" hidden></p>
+                <a href="bago.html" class="icon-btn modal-add-btn checkout-btn">Continue shopping ♡</a>
+            </div>
+        </div>
+    </div>
+
+<div id="cart-overlay" class="modal-overlay" onclick="closeModal('cart-overlay')">
+    <div class="modal-box modal-box-small" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('cart-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2>Your Cart 🛒</h2>
+            <div id="cart-list" class="cart-list"></div>
+            <div id="cart-summary" class="cart-summary">
+                <div class="cart-totals">
+                    <p id="cart-total"></p>
+                    <p class="cart-subtotal">Subtotal: <strong id="cart-subtotal"></strong></p>
+                    <p id="cart-note" class="cart-note"></p>
+                </div>
+                <div class="cart-actions">
+                    <button class="icon-btn modal-add-btn" onclick="clearCart()">Clear Cart</button>
+                    <a href="checkout.html" id="checkout-btn" class="icon-btn modal-add-btn checkout-btn">Checkout ♡</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="confirm-overlay" class="modal-overlay confirm-overlay" onclick="closeModal('confirm-overlay')">
+    <div class="modal-box modal-box-confirm" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('confirm-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2 id="confirm-title"></h2>
+            <img id="confirm-img" class="confirm-img" alt="">
+            <p id="confirm-text"></p>
+            <div id="confirm-qty" class="qty-controls confirm-qty">
+                <button class="icon-btn qty-btn" onclick="stepConfirmQty(-1)" aria-label="Decrease quantity">−</button>
+                <input type="number" id="confirm-qty-input" class="qty-input" value="1" min="1" max="99" aria-label="Quantity">
+                <button class="icon-btn qty-btn" onclick="stepConfirmQty(1)" aria-label="Increase quantity">+</button>
+            </div>
+            <div class="confirm-actions">
+                <button class="icon-btn modal-add-btn" onclick="closeModal('confirm-overlay')">Cancel</button>
+                <button class="icon-btn modal-add-btn confirm-yes" id="confirm-yes" onclick="confirmAction()"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="favorites-overlay" class="modal-overlay" onclick="closeModal('favorites-overlay')">
+    <div class="modal-box modal-box-small" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('favorites-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2>Your Favorites ♥</h2>
+            <div id="favorites-grid" class="modal-grid"></div>
+        </div>
+    </div>
+</div>
+
+    <br>
+    <br>
+    <br>
+
+<footer>
+            <hr id="footer">
+    <p>CONTACT US</p>   
+    <p>+639942004898</p>
+    <p>plushiesparadise@gmail.com</p>
+    <p>© 2026 Plushies Paradise</p>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="products.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>

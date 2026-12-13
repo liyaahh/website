@@ -138,6 +138,9 @@ p{
     grid-template-columns: 300px 300px 300px 300px;
     grid-template-rows: 200px 200px 200px 200px;
     gap: 150px;
+    /* space between columns shrinks on narrower screens so the cards stay clear of the side lace
+       (150px on wide screens, never less than 20px) */
+    column-gap: clamp(20px, calc((100% - 1200px) / 3), 150px);
     justify-content: center;
 }
 
@@ -1119,4 +1122,601 @@ a.animal-item {
     .bounce-letter {
         animation: none;
     }
+}
+
+
+/* ---------- Search bar ----------
+   One white pill box (same grey border, pink hover/glow as .icon-btn)
+   with the text field on the left and the Search button inside it on the right.
+*/
+.search-row {
+    /* the favorites + View Cart buttons sit in this row, at the same right-hand spot as before,
+       vertically centred on the search bar (.header-buttons is absolute, top 50%) */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 0 30px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    /* stays centred but never runs under the buttons on narrower windows */
+    max-width: min(750px, calc(100% - 520px));
+    height: 44px;
+    padding: 0 4px 0 16px;
+    box-sizing: border-box;
+    background-color: rgb(255, 255, 255);
+    border: 2px solid rgb(139, 127, 129);
+    border-radius: 22px;
+    transition: all 0.3s ease;
+}
+
+.search-bar:hover,
+.search-bar:focus-within {
+    border-color: rgb(240, 175, 200);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.search-bar.pop {
+    animation: popIn 0.35s ease;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: 'Courier New';
+    font-size: 14px;
+    color: rgb(66, 52, 63);
+}
+
+.search-input::placeholder {
+    color: rgb(177, 134, 150);
+}
+
+/* hide the browser's own little clear "x" so it matches the design */
+.search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+/* plain icon + text inside the box: no border or background of its own */
+.search-btn {
+    flex-shrink: 0;
+    height: 100%;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-family: 'Courier New';
+    font-size: 14px;
+    font-weight: bold;
+    color: rgb(177, 134, 150);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover,
+.search-btn:focus-visible {
+    outline: none;
+    color: rgb(238, 189, 211);
+    text-shadow: 0 0 8px rgba(232, 176, 197, 0.8);
+    transform: scale(1.08);
+}
+
+/* ---------- Search results page ---------- */
+.product-group {
+    margin-top: 12px;
+    font-family: 'Courier New';
+    font-size: 12px;
+    font-weight: bold;
+    color: rgb(167, 161, 167);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-group + .product-name {
+    margin-top: 4px;
+}
+
+.no-results {
+    text-align: center;
+    margin: 40px auto;
+    padding: 0 30px;
+}
+
+.no-results p {
+    font-family: 'Courier New';
+    color: rgb(66, 52, 63);
+    margin: 8px 0;
+}
+
+.no-results .no-results-title {
+    font-family: "Pixelify Sans", sans-serif;
+    color: rgb(201, 165, 178);
+    text-shadow: 1px 2px 1px rgb(70, 61, 61);
+    font-size: 28px;
+}
+
+
+/* ---------- Lace trim (every page) ----------
+   Pinned to the top and bottom of the screen, so it stays put while the page scrolls.
+   The images are exactly 10 pattern repeats wide, so they tile seamlessly across any width.
+*/
+html::before,
+html::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 38px;
+    background-repeat: repeat-x;
+    background-size: 107px 38px; /* same lace and tile as the sides: exactly 2 repeats, 38px thick */
+    /* soft grey-pink shadow so the white lace shows on the light background */
+    filter: drop-shadow(0 1px 2px rgba(139, 127, 129, 0.55));
+    pointer-events: none; /* clicks pass straight through to the page */
+    z-index: 900;         /* above the page, below pop-ups (999+) and toasts */
+}
+
+html::before {
+    top: 0;
+    background-image: url('image/lace-scallop-top.png');
+}
+
+html::after {
+    bottom: 0;
+    background-image: url('image/lace-scallop-bottom.png');
+}
+
+/* start the page below the top lace and end it above the bottom lace,
+   so the search bar, ♡ and View Cart buttons (and the footer) are never covered */
+/* side lace: same 38px thickness as the top and bottom lace, pinned to the left and right edges.
+   (The top/bottom lace sits above it, so the corners stay neat.) */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 38px;
+    background-repeat: repeat-y;
+    background-size: 38px 107px; /* each tile is exactly 2 pattern repeats, so it joins seamlessly */
+    filter: drop-shadow(0 1px 2px rgba(139, 127, 129, 0.55));
+    pointer-events: none;
+    z-index: 890; /* below pop-ups (999+) and toasts */
+}
+
+body::before {
+    left: 0;
+    background-image: url('image/lace-left.png');
+}
+
+body::after {
+    right: 0;
+    background-image: url('image/lace-right.png');
+}
+
+body {
+    padding-left: 38px;  /* keep page content clear of the side lace */
+    padding-right: 38px;
+    padding-top: 38px;
+    padding-bottom: 38px;
+    /* grow with the content (instead of the fixed 100vh height above) so the bottom padding
+       really sits after the footer; the background is fixed, so nothing else changes */
+    height: auto;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+
+/* ---------- Prices ---------- */
+/* under each Sanrio card on the home page */
+.item-price {
+    margin: -6px 0 0;
+    font-family: 'Courier New';
+    font-weight: bold;
+    font-size: 16px;
+    color: rgb(66, 52, 63);
+}
+
+/* in the character pop-up and favorites */
+.modal-content .grid-price {
+    margin: 8px 0 0;
+    font-family: 'Courier New';
+    font-weight: bold;
+    font-size: 15px;
+    color: rgb(66, 52, 63);
+}
+
+/* "₱899.00 each · Total ₱1,798.00" in the add-to-cart pop-up */
+.modal-box-confirm .modal-content .confirm-price {
+    margin: -8px 0 16px;
+    font-weight: bold;
+    color: rgb(185, 143, 162);
+}
+
+/* links styled as the existing pill buttons */
+a.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.checkout-btn {
+    background-color: rgb(255, 230, 240);
+    border-color: rgb(240, 175, 200);
+    font-weight: bold;
+}
+
+.checkout-btn.disabled,
+.place-order-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ---------- Cart: prices and totals ---------- */
+.cart-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.cart-unit-price {
+    font-family: 'Courier New';
+    font-size: 13px;
+    color: rgb(150, 135, 140);
+}
+
+.cart-line-total {
+    min-width: 95px;
+    text-align: right;
+    font-family: 'Courier New';
+    font-weight: bold;
+    font-size: 15px;
+    color: rgb(66, 52, 63);
+}
+
+.cart-summary {
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.cart-totals {
+    text-align: left;
+}
+
+.modal-content .cart-totals p {
+    margin: 0 0 4px;
+    text-align: left;
+}
+
+.modal-content .cart-totals .cart-subtotal {
+    font-size: 18px;
+}
+
+.modal-content .cart-totals .cart-note {
+    font-size: 13px;
+    font-weight: normal;
+    color: rgb(150, 135, 140);
+}
+
+.cart-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.cart-actions .modal-add-btn {
+    margin-top: 0;
+}
+
+/* ---------- Checkout page ---------- */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 30px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.checkout-layout[hidden] {
+    display: none;
+}
+
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.checkout-card {
+    padding: 25px 30px;
+    background-color: rgb(255, 235, 245);
+    border: 2px solid rgb(240, 200, 215);
+    border-radius: 25px;
+    box-shadow: 0 0 15px rgba(232, 176, 197, 0.35);
+    animation: popIn 0.35s ease;
+}
+
+.checkout-card h3 {
+    margin: 0 0 15px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 22px;
+    color: rgb(201, 165, 178);
+    text-shadow: 1px 1px 1px rgb(120, 100, 110);
+    letter-spacing: 1px;
+}
+
+.checkout-card em {
+    font-size: 13px;
+    font-style: normal;
+    font-family: 'Courier New';
+    text-shadow: none;
+    color: rgb(150, 135, 140);
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.field > span {
+    font-family: 'Courier New';
+    font-weight: bold;
+    font-size: 14px;
+    color: rgb(66, 52, 63);
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    background-color: rgb(255, 255, 255);
+    border: 2px solid rgb(139, 127, 129);
+    border-radius: 15px;
+    outline: none;
+    font-family: 'Courier New';
+    font-size: 15px;
+    color: rgb(66, 52, 63);
+    transition: all 0.3s ease;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input:hover,
+.field input:focus,
+.field textarea:hover,
+.field textarea:focus {
+    border-color: rgb(240, 175, 200);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.field-error {
+    min-height: 0;
+    font-family: 'Courier New';
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(205, 95, 135);
+}
+
+.field.invalid input {
+    border-color: rgb(225, 120, 160);
+    background-color: rgb(255, 245, 248);
+}
+
+/* delivery + payment choices */
+.choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background-color: rgb(255, 255, 255);
+    border: 2px solid rgb(139, 127, 129);
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.choice:hover {
+    border-color: rgb(240, 175, 200);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.choice:has(input:checked) {
+    border-color: rgb(240, 175, 200);
+    background-color: rgb(250, 223, 233);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.choice input {
+    accent-color: rgb(217, 153, 182);
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.choice-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: 'Courier New';
+    color: rgb(66, 52, 63);
+}
+
+.choice-text small {
+    color: rgb(150, 135, 140);
+}
+
+.choice-extra {
+    font-family: 'Courier New';
+    font-weight: bold;
+    color: rgb(66, 52, 63);
+}
+
+/* order summary */
+.checkout-summary {
+    position: sticky;
+    top: 60px; /* stays in view under the top lace while the form scrolls */
+}
+
+.summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.summary-item img {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #a7a1a7;
+    flex-shrink: 0;
+}
+
+.summary-item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.summary-item-total {
+    font-family: 'Courier New';
+    font-weight: bold;
+    color: rgb(66, 52, 63);
+}
+
+.summary-edit {
+    display: block;
+    margin: 12px 0 8px auto;
+    background: none;
+    border: none;
+    font-family: 'Courier New';
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(177, 134, 150);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.summary-edit:hover {
+    color: rgb(238, 189, 211);
+    text-shadow: 0 0 8px rgba(232, 176, 197, 0.8);
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 2px dashed rgb(240, 200, 215);
+    font-family: 'Courier New';
+    font-size: 15px;
+    color: rgb(66, 52, 63);
+}
+
+.summary-total {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.place-order-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    font-size: 16px;
+    background-color: rgb(255, 230, 240);
+    border-color: rgb(240, 175, 200);
+    font-weight: bold;
+}
+
+.place-order-btn:hover:not(:disabled) {
+    transform: scale(1.04);
+}
+
+.summary-warning {
+    margin: 10px 0 0;
+    font-family: 'Courier New';
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(205, 95, 135);
+}
+
+/* order placed pop-up */
+.order-box .modal-content p {
+    margin-bottom: 12px;
+}
+
+.order-box .order-number strong {
+    color: rgb(185, 143, 162);
+    letter-spacing: 1px;
+}
+
+.order-box .order-test-note {
+    padding: 10px 14px;
+    background-color: rgb(255, 255, 255);
+    border: 2px dashed rgb(240, 175, 200);
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+.no-results .checkout-btn {
+    margin-top: 15px;
+}
+
+/* checkout spam trap: kept off-screen so people never see it */
+.trap-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }

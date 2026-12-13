@@ -28,6 +28,32 @@ function cartCount() {
     return cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
 }
 
+/* Prices come from products.js (priceOf), so the cart always shows current prices */
+function cartLines() {
+    return cart.map(function(item) {
+        const price = typeof priceOf === 'function' ? priceOf(item.name, item.img) : null;
+        return { item: item, price: price, total: price === null ? null : price * item.qty };
+    });
+}
+
+function cartSubtotal() {
+    return cartLines().reduce(function(sum, line) { return sum + (line.total || 0); }, 0);
+}
+
+// true when something in the cart has no price (e.g. a product that was removed)
+function cartHasUnpricedItems() {
+    return cartLines().some(function(line) { return line.price === null; });
+}
+
+function money(n) {
+    return typeof formatPrice === 'function' ? formatPrice(n) : '₱' + n;
+}
+
+// lets the checkout page refresh its summary when the cart changes
+function notifyCartChanged() {
+    document.dispatchEvent(new Event('cartchange'));
+}
+
 /* ---------- Cart & favorites actions ---------- */
 function addToCart(name, img, qty) {
     qty = qty || 1;
@@ -40,6 +66,7 @@ function addToCart(name, img, qty) {
     }
     saveState();
     updateHeaderButtons(true, false);
+    notifyCartChanged();
     showToast('Added ' + qty + ' to Cart 🛒');
 }
 
@@ -54,6 +81,7 @@ function changeQty(id, delta) {
     saveState();
     updateHeaderButtons(true, false);
     renderCart();
+    notifyCartChanged();
 }
 
 function removeFromCart(id) {
@@ -61,6 +89,7 @@ function removeFromCart(id) {
     saveState();
     updateHeaderButtons(true, false);
     renderCart();
+    notifyCartChanged();
     showToast('Removed from Cart 🛒');
 }
 
@@ -70,6 +99,7 @@ function clearCart() {
     saveState();
     updateHeaderButtons(true, false);
     renderCart();
+    notifyCartChanged();
     showToast('Cart cleared 🛒');
 }
 
@@ -158,9 +188,32 @@ function openConfirm(type, name, img) {
 
     document.getElementById('confirm-qty').style.display = isCart ? 'flex' : 'none';
     document.getElementById('confirm-qty-input').value = 1;
+    updateConfirmPrice();
 
     showOverlay('confirm-overlay');
     if (isCart) document.getElementById('confirm-qty-input').select();
+}
+
+// "₱899.00 each · Total ₱1,798.00" under the question, kept in step with the quantity
+function updateConfirmPrice() {
+    let line = document.getElementById('confirm-price');
+    if (!line) {
+        line = document.createElement('p');
+        line.id = 'confirm-price';
+        line.className = 'confirm-price';
+        document.getElementById('confirm-text').after(line);
+    }
+    const a = pendingAction;
+    const price = a && typeof priceOf === 'function' ? priceOf(a.name, a.img) : null;
+    if (!a || price === null) {
+        line.textContent = '';
+        line.hidden = true;
+        return;
+    }
+    line.hidden = false;
+    line.textContent = a.type === 'cart'
+        ? money(price) + ' each · Total ' + money(price * readConfirmQty())
+        : money(price);
 }
 
 function readConfirmQty() {
@@ -172,6 +225,7 @@ function readConfirmQty() {
 function stepConfirmQty(delta) {
     const n = Math.max(1, Math.min(99, readConfirmQty() + delta));
     document.getElementById('confirm-qty-input').value = n;
+    updateConfirmPrice();
 }
 
 function confirmAction() {
@@ -190,7 +244,9 @@ function confirmAction() {
 // Tidy the quantity box if someone types something odd
 document.getElementById('confirm-qty-input').addEventListener('change', function() {
     this.value = readConfirmQty();
+    updateConfirmPrice();
 });
+document.getElementById('confirm-qty-input').addEventListener('input', updateConfirmPrice);
 
 function makeHeartButton(name, img) {
     const heartBtn = document.createElement('button');
@@ -231,6 +287,15 @@ function makeCartButton(name, img, label) {
     return cartBtn;
 }
 
+function priceLabel(name, img, className) {
+    const price = typeof priceOf === 'function' ? priceOf(name, img) : null;
+    if (price === null) return null;
+    const el = document.createElement('p');
+    el.className = className;
+    el.textContent = money(price);
+    return el;
+}
+
 /* ---------- Character modal ---------- */
 function openModal(images, title, desc) {
     document.getElementById('modal-title').textContent = title;
@@ -252,6 +317,8 @@ function openModal(images, title, desc) {
         btnRow.appendChild(makeHeartButton(title, imgSrc));
 
         cell.appendChild(img);
+        const price = priceLabel(title, imgSrc, 'grid-price');
+        if (price) cell.appendChild(price);
         cell.appendChild(btnRow);
         grid.appendChild(cell);
     });
@@ -283,9 +350,21 @@ function renderCart() {
         const img = document.createElement('img');
         img.src = item.img;
 
+        const info = document.createElement('div');
+        info.className = 'cart-info';
         const name = document.createElement('span');
         name.className = 'cart-name';
         name.textContent = item.name;
+        const unit = document.createElement('span');
+        unit.className = 'cart-unit-price';
+        const price = typeof priceOf === 'function' ? priceOf(item.name, item.img) : null;
+        unit.textContent = price === null ? 'Price unavailable' : money(price) + ' each';
+        info.appendChild(name);
+        info.appendChild(unit);
+
+        const lineTotal = document.createElement('span');
+        lineTotal.className = 'cart-line-total';
+        lineTotal.textContent = price === null ? '—' : money(price * item.qty);
 
         const qty = document.createElement('div');
         qty.className = 'qty-controls';
@@ -316,8 +395,9 @@ function renderCart() {
         remove.onclick = function() { removeFromCart(item.id); };
 
         row.appendChild(img);
-        row.appendChild(name);
+        row.appendChild(info);
         row.appendChild(qty);
+        row.appendChild(lineTotal);
         row.appendChild(remove);
         list.appendChild(row);
     });
@@ -325,6 +405,16 @@ function renderCart() {
     const total = cartCount();
     document.getElementById('cart-total').textContent =
         total + (total === 1 ? ' plushie' : ' plushies') + ' in your cart';
+    document.getElementById('cart-subtotal').textContent = money(cartSubtotal());
+
+    // can't check out while something has no price
+    const blocked = cartHasUnpricedItems();
+    const checkoutBtn = document.getElementById('checkout-btn');
+    checkoutBtn.classList.toggle('disabled', blocked);
+    checkoutBtn.setAttribute('aria-disabled', blocked);
+    document.getElementById('cart-note').textContent = blocked
+        ? 'Remove items marked "Price unavailable" to check out'
+        : 'Shipping is added at checkout';
     summary.style.display = 'flex';
 }
 
@@ -363,6 +453,8 @@ function renderFavorites() {
 
         cell.appendChild(img);
         cell.appendChild(name);
+        const price = priceLabel(fav.name, fav.img, 'grid-price');
+        if (price) cell.appendChild(price);
         cell.appendChild(btnRow);
         grid.appendChild(cell);
     });
@@ -471,4 +563,37 @@ window.addEventListener('keydown', function(e) {
 // Safari pinch-to-zoom
 ['gesturestart', 'gesturechange'].forEach(function(type) {
     document.addEventListener(type, function(e) { e.preventDefault(); });
+});
+
+/* ---------- Search bar (every page) ---------- */
+document.querySelectorAll('.search-bar').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+        const input = form.querySelector('.search-input');
+        input.value = input.value.trim();
+        if (!input.value) {
+            // nothing typed: stay here and nudge instead of opening an empty results page
+            e.preventDefault();
+            input.focus();
+            bump(form);
+            showToast('Type something to search ♡');
+        }
+    });
+});
+
+/* ---------- Prices under the Sanrio cards on the home page ---------- */
+window.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.container .item').forEach(function(item) {
+        const name = item.querySelector('.dt').textContent.trim();
+        const label = priceLabel(name, null, 'item-price');
+        if (label) item.appendChild(label);
+    });
+});
+
+// a disabled Checkout link (unpriced items in the cart) shouldn't go anywhere
+document.addEventListener('click', function(e) {
+    const btn = e.target.closest('#checkout-btn.disabled');
+    if (btn) {
+        e.preventDefault();
+        showToast('Remove unavailable items first ♡');
+    }
 });
