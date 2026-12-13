@@ -1,0 +1,1122 @@
+body{
+    background-image: url('image/desktop4k.png');
+    /* background-image: url('image/discord\ cutecore\ banner.jpg'); */
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.9;    
+    height: 100vh;
+    
+}
+
+
+h2{
+     font-family: "Pixelify Sans", sans-serif;
+    color:rgb(221, 191, 209);
+    font-size: 30px;
+    font-weight: bold;
+    font-style: oblique;
+    text-shadow: 1px 2px 1px rgb(70, 61, 61);
+      letter-spacing: 3px;
+}
+
+dd{
+    color:rgb(149, 110, 138);
+    font-family:Courier New;
+    font-size: 15px;
+
+
+}
+
+ #dash{
+    border: none; border-top: 2px groove rgb(216, 203, 205);
+ }
+
+
+h1{
+    color: rgb(177, 134, 150);
+    font-family:Georgia;
+    font-size: 20px;
+    font-weight: bold;
+    font-size: large;
+
+}
+
+/* h1{
+    color:rgb(128, 82, 108);
+    font-family: tahoma;
+    font-size: 45px;
+    font-weight: bold;
+    font-style: oblique;
+}    */
+
+p{
+    font-size: 16px;
+    text-align: center;
+    color: #391931;
+}
+
+
+#second{
+    border:1px groove rgb(149, 121, 131);
+    border-radius: 50px; 
+}
+
+
+#images {
+   width: 250px;       
+  height: 250px;
+  border: 2px solid #a7a1a7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;    
+  border-radius: 20px; 
+  margin: auto;
+  transition: all 0.3s ease;
+
+}
+
+#images:hover {
+  border-color: rgb(197, 168, 184);
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(166, 162, 162, 0.7);
+}
+
+.item:hover .dt {
+    color: rgb(185, 143, 162);
+    text-shadow: 1px 2px 6px rgba(203, 134, 161, 0.8);
+    transition: all 0.3s ease;
+}
+
+#images img {
+  width: 100%;        
+  height: 100%;
+  object-fit: cover;  
+}
+
+#gif{
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    /* transparent background: no circle crop or border around it */
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    object-fit: contain;
+}
+
+
+.span{
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+}
+
+#smol{
+   color: rgb(66, 52, 63);
+   font-family: 'Courier New';
+   font-size:15px;
+}
+#footer{
+    border: none; border-top: 2px groove rgb(216, 203, 205);
+    margin: auto;
+}
+
+#title{
+     font-family: "Pixelify Sans", sans-serif;
+    color:rgb(201, 165, 178);
+    text-shadow: 1px 2px 1px rgb(36, 34, 34);
+    font-size: 50px;
+      letter-spacing: 15px;
+       word-spacing: 5px;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 300px 300px 300px 300px;
+    grid-template-rows: 200px 200px 200px 200px;
+    gap: 150px;
+    justify-content: center;
+}
+
+.dt{
+    font-family: "Silkscreen", sans-serif;
+    color:rgb(201, 165, 178);
+    text-shadow: 1px 2px 1px rgb(199, 187, 187);
+      letter-spacing: 2px;
+       word-spacing: 2px;
+       font-size: 15px;
+}
+
+.item{
+width: 100%;
+height: 100%;
+}
+
+img{
+   width: 100px;       
+  height: 100px;
+  border: 2px solid #675f66;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;    
+  border-radius: 20px; 
+ margin: auto;
+}
+
+.container .item:nth-child(13) {
+    grid-column: 2 / 3;
+}
+
+.container .item:nth-child(14) {
+    grid-column: 3 / 4;
+}
+
+.header-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 15px;
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.icon-btn {
+     background-color: rgb(255, 255, 255);
+    color: rgb(177, 134, 150);
+    border: 2px solid rgb(139, 127, 129);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-family: 'Courier New';
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+    background-color: rgb(250, 223, 233);
+    border-color: rgb(240, 175, 200);
+    color: rgb(238, 189, 211);
+    transform: scale(1.1);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+#wishlist-btn {
+    font-size: 20px;
+    padding: 6px 14px;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-box {
+    background-color: rgb(255, 235, 245);
+    border-radius: 25px;
+    padding: 50px;
+    width: 90vw;
+    max-width: 1000px;
+    height: 85vh;
+    max-height: 800px;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0,0,0,0.25);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+}
+
+.modal-content img {
+    width: 100%;
+    max-width: 450px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #a7a1a7;
+    margin-bottom: 25px;
+}
+
+.modal-content h2 {
+    font-family: "Pixelify Sans", sans-serif;
+    color: rgb(201, 165, 178);
+    font-size: 39px;
+    margin-bottom: 15px;    
+    margin-top: 2px;    
+
+}
+
+.modal-content p {
+    font-family: 'Courier New';
+    color: rgb(66, 52, 63);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin-bottom: 28px;
+}
+
+.modal-add-btn {
+    font-size: 16px;
+    padding: 12px 24px;
+    margin-top: auto;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    cursor: pointer;
+    font-size: 24px;
+    color: rgb(177, 134, 150);
+    z-index: 1;
+}   
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.grid-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #a7a1a7;
+}
+
+.grid-item .modal-add-btn {
+    margin-top: 8px;
+    font-size: 12px;
+    padding: 6px 10px;
+    width: 100%;
+}
+
+.grid-btn-row {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.grid-btn-row .modal-add-btn {
+    flex: 1;
+    margin-top: 0;
+}
+
+.modal-heart-btn {
+    flex-shrink: 0;
+    font-size: 14px;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-heart-btn.favorited {
+    color: rgb(217, 153, 182);
+    border-color: rgb(255, 150, 190);
+    background-color: rgb(255, 230, 240);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-box.pop {
+    animation: popIn 0.35s ease;
+}
+
+#toast {
+    position: fixed;
+    top: 90%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background-color: rgb(255, 235, 245);
+    color: rgb(177, 134, 150);
+    border: 2px solid rgb(240, 175, 200);
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-family: 'Courier New';
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 0 25px rgba(232, 176, 197, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1100;
+    transition: all 0.25s ease;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---------- Header count badges ---------- */
+#wishlist-btn,
+#cart-btn {
+    position: relative;
+}
+
+#wishlist-btn.favorited {
+    color: rgb(217, 153, 182);
+    border-color: rgb(255, 150, 190);
+    background-color: rgb(255, 230, 240);
+}
+
+.count-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color: rgb(240, 175, 200);
+    color: rgb(255, 255, 255);
+    border: 2px solid rgb(255, 255, 255);
+    font-family: 'Courier New';
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 16px;
+    text-align: center;
+    box-shadow: 0 0 8px rgba(232, 176, 197, 0.6);
+}
+
+.count-badge.hidden {
+    display: none;
+}
+
+.count-badge.pop {
+    animation: popIn 0.35s ease;
+}
+
+/* ---------- Cart & favorites modals ---------- */
+.modal-box-small {
+    max-width: 800px;
+    height: auto;
+    min-height: 300px;
+    max-height: 85vh;
+}
+
+.modal-box-small .modal-content {
+    height: auto;
+}
+
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.cart-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 18px;
+    background-color: rgb(255, 255, 255);
+    border: 2px solid rgb(240, 200, 215);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.cart-row:hover {
+    border-color: rgb(240, 175, 200);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.modal-content .cart-row img {
+    width: 70px;
+    height: 70px;
+    max-width: none;
+    margin: 0;
+    border-radius: 15px;
+    border: 2px solid #a7a1a7;
+    object-fit: cover;
+}
+
+.cart-name,
+.fav-name {
+    font-family: "Silkscreen", sans-serif;
+    color: rgb(185, 143, 162);
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.cart-name {
+    flex: 1;
+    text-align: left;
+}
+
+.fav-name {
+    margin-top: 8px;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.qty-count {
+    min-width: 24px;
+    font-family: 'Courier New';
+    font-weight: bold;
+    color: rgb(66, 52, 63);
+}
+
+.remove-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.cart-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.modal-content .cart-summary p {
+    margin: 0;
+    font-weight: bold;
+}
+
+.cart-summary .modal-add-btn {
+    margin-top: 0;
+}
+
+.modal-box-small .modal-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+#favorites-grid .grid-item img {
+    max-width: none;
+    height: auto;
+    margin-bottom: 0;
+}
+
+.empty-state {
+    margin: 30px auto;
+}
+
+.modal-content .empty-state p {
+    margin: 6px 0;
+}
+
+.modal-content .empty-state .empty-title {
+    font-family: "Pixelify Sans", sans-serif;
+    color: rgb(201, 165, 178);
+    font-size: 24px;
+}
+
+
+/* ---------- Confirmation modal ---------- */
+.confirm-overlay {
+    z-index: 1000; /* sits above the character / favorites modals */
+}
+
+.modal-box-confirm {
+    max-width: 440px;
+    height: auto;
+    max-height: 90vh;
+    padding: 40px 40px 35px;
+}
+
+.modal-box-confirm .modal-content {
+    height: auto;
+}
+
+.modal-box-confirm .modal-content h2 {
+    font-size: 30px;
+}
+
+.modal-content .confirm-img {
+    width: 180px;
+    height: 180px;
+    max-width: none;
+    margin-bottom: 15px;
+}
+
+.modal-box-confirm .modal-content p {
+    margin-bottom: 18px;
+}
+
+.confirm-qty {
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.qty-input {
+    width: 56px;
+    height: 32px;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'Courier New';
+    font-size: 16px;
+    font-weight: bold;
+    color: rgb(66, 52, 63);
+    background-color: rgb(255, 255, 255);
+    border: 2px solid rgb(139, 127, 129);
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    -moz-appearance: textfield;
+}
+
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.qty-input:focus {
+    border-color: rgb(240, 175, 200);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.confirm-actions .modal-add-btn {
+    flex: 1;
+    margin-top: 0;
+}
+
+.confirm-yes {
+    background-color: rgb(255, 230, 240);
+    border-color: rgb(240, 175, 200);
+}
+
+
+/* ---------- Explore by Animals ---------- */
+.explore-section {
+    max-width: 1300px;
+    margin: 10px auto 30px;
+    text-align: center;
+}
+
+.explore-title {
+    margin-bottom: 0;
+}
+
+.explore-subtitle {
+    font-family: 'Courier New';
+    color: rgb(66, 52, 63);
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.explore-carousel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 10px;
+}
+
+.explore-arrow {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 26px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.explore-track {
+    position: relative;
+    flex: 1;
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    /* room so the enlarged / glowing square isn't clipped */
+    padding: 25px 20px 15px;
+}
+
+.explore-track::-webkit-scrollbar {
+    display: none;
+}
+
+.animal-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.animal-square {
+    width: 130px;
+    height: 130px;
+    background-color: rgb(255, 235, 245);
+    border: 2px solid #a7a1a7;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* for when pictures are added */
+.animal-square img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+.animal-name {
+    font-family: "Silkscreen", sans-serif;
+    color: rgb(201, 165, 178);
+    text-shadow: 1px 2px 1px rgb(199, 187, 187);
+    letter-spacing: 2px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.animal-item:hover .animal-square {
+    border-color: rgb(197, 168, 184);
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(166, 162, 162, 0.7);
+}
+
+.animal-item:hover .animal-name {
+    color: rgb(185, 143, 162);
+    text-shadow: 1px 2px 6px rgba(203, 134, 161, 0.8);
+}
+
+.animal-item.active .animal-square {
+    border-color: rgb(240, 175, 200);
+    background-color: rgb(250, 223, 233);
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(232, 176, 197, 0.8);
+}
+
+.animal-item.active .animal-name {
+    color: rgb(185, 143, 162);
+    font-weight: bold;
+    font-size: 16px;
+    text-shadow: 1px 2px 6px rgba(203, 134, 161, 0.8);
+}
+
+.animal-item:focus-visible {
+    outline: none;
+}
+
+.animal-item:focus-visible .animal-square {
+    border-color: rgb(240, 175, 200);
+    box-shadow: 0 0 15px rgba(232, 176, 197, 0.8);
+}
+
+
+/* ---------- Category page ---------- */
+.title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.back-btn {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.category-banner {
+    text-align: center;
+    margin: 20px auto 10px;
+}
+
+.category-banner h2 {
+    margin-bottom: 0;
+}
+
+.category-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1300px;
+    margin: 0 auto 30px;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.item-count {
+    font-family: 'Courier New';
+    font-weight: bold;
+    color: rgb(66, 52, 63);
+    font-size: 15px;
+}
+
+/* Sort dropdown */
+.sort-wrap {
+    position: relative;
+}
+
+.sort-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 220px;
+    padding: 8px;
+    background-color: rgb(255, 235, 245);
+    border: 2px solid rgb(240, 175, 200);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(232, 176, 197, 0.6);
+    transform-origin: top left;
+    z-index: 50;
+}
+
+.sort-menu.open {
+    display: block;
+    animation: popIn 0.35s ease;
+}
+
+.sort-option {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    background: none;
+    border: none;
+    border-radius: 14px;
+    text-align: left;
+    font-family: 'Courier New';
+    font-size: 14px;
+    color: rgb(66, 52, 63);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sort-option:hover {
+    background-color: rgb(250, 223, 233);
+    color: rgb(185, 143, 162);
+}
+
+.sort-option.active {
+    font-weight: bold;
+    color: rgb(185, 143, 162);
+}
+
+.sort-option.active::before {
+    content: '♥ ';
+}
+
+/* Grid view toggle */
+.view-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.view-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.view-btn.active {
+    color: rgb(217, 153, 182);
+    border-color: rgb(255, 150, 190);
+    background-color: rgb(255, 230, 240);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.dots {
+    display: grid;
+    gap: 3px;
+}
+
+.dots i {
+    display: block;
+    background-color: currentColor;
+    border-radius: 2px;
+}
+
+.dots-2 {
+    grid-template-columns: repeat(2, 7px);
+}
+
+.dots-2 i {
+    width: 7px;
+    height: 7px;
+}
+
+.dots-3 {
+    grid-template-columns: repeat(3, 4px);
+}
+
+.dots-3 i {
+    width: 4px;
+    height: 4px;
+}
+
+/* Product grid */
+.product-grid {
+    display: grid;
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.product-grid.view-comfy {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.product-grid.view-compact {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.product-grid.is-empty {
+    display: block;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    background-color: rgb(255, 235, 245);
+    border: 2px solid rgb(240, 200, 215);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    border-color: rgb(240, 175, 200);
+    box-shadow: 0 0 15px rgba(232, 176, 197, 0.8);
+}
+
+.product-card.pop {
+    animation: popIn 0.35s ease;
+}
+
+.product-img {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 15px;
+    border: 2px solid #a7a1a7;
+    overflow: hidden;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.08);
+}
+
+.sale-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background-color: rgb(240, 175, 200);
+    color: rgb(255, 255, 255);
+    border: 2px solid rgb(255, 255, 255);
+    font-family: 'Courier New';
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 0 8px rgba(232, 176, 197, 0.6);
+}
+
+.product-name {
+    margin-top: 12px;
+    font-family: "Silkscreen", sans-serif;
+    color: rgb(185, 143, 162);
+    letter-spacing: 1px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.product-price {
+    margin-top: 6px;
+    font-family: 'Courier New';
+    font-weight: bold;
+    font-size: 16px;
+    color: rgb(66, 52, 63);
+}
+
+.product-old-price {
+    margin-left: 8px;
+    font-weight: normal;
+    color: rgb(167, 161, 167);
+}
+
+.product-card .grid-btn-row {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.product-card .modal-add-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+}
+
+.view-compact .product-card {
+    padding: 10px;
+}
+
+.view-compact .product-name {
+    font-size: 11px;
+}
+
+.view-compact .product-price {
+    font-size: 14px;
+}
+
+.view-compact .product-card .modal-add-btn {
+    font-size: 11px;
+    padding: 6px 4px;
+}
+
+.category-empty {
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 600px;
+    background-color: rgb(255, 235, 245);
+    border: 2px solid rgb(240, 200, 215);
+    border-radius: 25px;
+    animation: popIn 0.35s ease;
+}
+
+.category-empty p {
+    font-family: 'Courier New';
+    color: rgb(66, 52, 63);
+    margin: 6px 0;
+}
+
+.category-empty .empty-title {
+    font-family: "Pixelify Sans", sans-serif;
+    color: rgb(201, 165, 178);
+    font-size: 26px;
+}
+
+/* clickable look for the animal squares on the home page */
+a.animal-item {
+    text-decoration: none;
+}
+
+
+/* ---------- Bouncy title ---------- */
+/* keeps the title on one line; font size and spacing come from #title */
+.bouncy-title {
+    white-space: nowrap;
+}
+
+.bounce-letter {
+    display: inline-block;
+    transform-origin: bottom center;
+    animation: letterBounce 4s ease-in-out infinite;
+    /* each letter gets its own delay from script.js so they hop one at a time */
+}
+
+/* hop up, squish on landing, a tiny rebound, then rest until the wave comes round again */
+@keyframes letterBounce {
+    0%   { transform: translateY(0) scale(1, 1); }
+    5%   { transform: translateY(-16px) scale(0.95, 1.1); color: rgb(240, 175, 200); }
+    10%  { transform: translateY(0) scale(1.12, 0.88); }
+    13%  { transform: translateY(-4px) scale(0.98, 1.03); }
+    16%  { transform: translateY(0) scale(1, 1); }
+    100% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bounce-letter {
+        animation: none;
+    }
+}

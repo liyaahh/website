@@ -1,0 +1,474 @@
+/* ---------- Saved state (kept between visits) ---------- */
+let cart = loadList('plushies-cart');           // [{ id, name, img, qty }]
+let favorites = loadList('plushies-favorites'); // [{ id, name, img }]
+
+function loadList(key) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(data) ? data : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveState() {
+    localStorage.setItem('plushies-cart', JSON.stringify(cart));
+    localStorage.setItem('plushies-favorites', JSON.stringify(favorites));
+}
+
+function makeId(name, img) {
+    return name + '|' + img;
+}
+
+function isFavorite(id) {
+    return favorites.some(function(f) { return f.id === id; });
+}
+
+function cartCount() {
+    return cart.reduce(function(sum, item) { return sum + item.qty; }, 0);
+}
+
+/* ---------- Cart & favorites actions ---------- */
+function addToCart(name, img, qty) {
+    qty = qty || 1;
+    const id = makeId(name, img);
+    const existing = cart.find(function(item) { return item.id === id; });
+    if (existing) {
+        existing.qty += qty;
+    } else {
+        cart.push({ id: id, name: name, img: img, qty: qty });
+    }
+    saveState();
+    updateHeaderButtons(true, false);
+    showToast('Added ' + qty + ' to Cart 🛒');
+}
+
+function changeQty(id, delta) {
+    const item = cart.find(function(i) { return i.id === id; });
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+        removeFromCart(id);
+        return;
+    }
+    saveState();
+    updateHeaderButtons(true, false);
+    renderCart();
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(function(i) { return i.id !== id; });
+    saveState();
+    updateHeaderButtons(true, false);
+    renderCart();
+    showToast('Removed from Cart 🛒');
+}
+
+function clearCart() {
+    if (cart.length === 0) return;
+    cart = [];
+    saveState();
+    updateHeaderButtons(true, false);
+    renderCart();
+    showToast('Cart cleared 🛒');
+}
+
+function setFavorite(name, img, makeFav) {
+    const id = makeId(name, img);
+    if (makeFav && !isFavorite(id)) {
+        favorites.push({ id: id, name: name, img: img });
+    } else if (!makeFav) {
+        favorites = favorites.filter(function(f) { return f.id !== id; });
+    }
+    saveState();
+    updateHeaderButtons(false, true);
+    syncHeartButtons();
+    showToast(makeFav ? 'Added to Favorites ♥' : 'Removed from Favorites ♥');
+}
+
+/* ---------- Header buttons ---------- */
+function updateHeaderButtons(bumpCart, bumpFav) {
+    const count = cartCount();
+    const cartBadge = document.getElementById('cart-count');
+    cartBadge.textContent = count;
+    cartBadge.classList.toggle('hidden', count === 0);
+
+    const favBadge = document.getElementById('wishlist-count');
+    favBadge.textContent = favorites.length;
+    favBadge.classList.toggle('hidden', favorites.length === 0);
+
+    const wishBtn = document.getElementById('wishlist-btn');
+    wishBtn.classList.toggle('favorited', favorites.length > 0);
+    wishBtn.querySelector('.heart-icon').textContent = favorites.length > 0 ? '♥' : '♡';
+
+    if (bumpCart) bump(cartBadge);
+    if (bumpFav) bump(favBadge);
+}
+
+function bump(el) {
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+}
+
+/* ---------- Shared modal helpers ---------- */
+function showOverlay(overlayId) {
+    const overlay = document.getElementById(overlayId);
+    const box = overlay.querySelector('.modal-box');
+    box.classList.remove('pop');
+    void box.offsetWidth;
+    box.classList.add('pop');
+    overlay.style.display = 'flex';
+}
+
+function closeModal(overlayId) {
+    document.getElementById(overlayId || 'modal-overlay').style.display = 'none';
+}
+
+document.addEventListener('keydown', function(e) {
+    const confirmOpen = document.getElementById('confirm-overlay').style.display === 'flex';
+    if (e.key === 'Escape') {
+        if (confirmOpen) {
+            // Only close the confirmation, leave the modal underneath open
+            closeModal('confirm-overlay');
+        } else {
+            document.querySelectorAll('.modal-overlay').forEach(function(o) {
+                o.style.display = 'none';
+            });
+        }
+    } else if (e.key === 'Enter' && confirmOpen) {
+        e.preventDefault();
+        confirmAction();
+    }
+});
+
+/* ---------- Confirmation modal ---------- */
+let pendingAction = null; // { type: 'cart' | 'fav', name, img }
+
+function openConfirm(type, name, img) {
+    pendingAction = { type: type, name: name, img: img };
+    const isCart = type === 'cart';
+
+    document.getElementById('confirm-title').textContent = isCart ? 'Add to Cart? 🛒' : 'Add to Favorites? ♥';
+    document.getElementById('confirm-img').src = img;
+    document.getElementById('confirm-text').textContent = isCart
+        ? 'How many ' + name + ' plushies would you like?'
+        : 'Save ' + name + ' to your favorites?';
+    document.getElementById('confirm-yes').textContent = isCart ? '🛒 Add to Cart' : '♥ Favorite';
+
+    document.getElementById('confirm-qty').style.display = isCart ? 'flex' : 'none';
+    document.getElementById('confirm-qty-input').value = 1;
+
+    showOverlay('confirm-overlay');
+    if (isCart) document.getElementById('confirm-qty-input').select();
+}
+
+function readConfirmQty() {
+    const n = parseInt(document.getElementById('confirm-qty-input').value, 10);
+    if (isNaN(n) || n < 1) return 1;
+    return Math.min(n, 99);
+}
+
+function stepConfirmQty(delta) {
+    const n = Math.max(1, Math.min(99, readConfirmQty() + delta));
+    document.getElementById('confirm-qty-input').value = n;
+}
+
+function confirmAction() {
+    if (!pendingAction) return;
+    const a = pendingAction;
+    pendingAction = null;
+    closeModal('confirm-overlay');
+
+    if (a.type === 'cart') {
+        addToCart(a.name, a.img, readConfirmQty());
+    } else {
+        setFavorite(a.name, a.img, true);
+    }
+}
+
+// Tidy the quantity box if someone types something odd
+document.getElementById('confirm-qty-input').addEventListener('change', function() {
+    this.value = readConfirmQty();
+});
+
+function makeHeartButton(name, img) {
+    const heartBtn = document.createElement('button');
+    heartBtn.className = 'icon-btn modal-heart-btn';
+    heartBtn.dataset.id = makeId(name, img);
+    heartBtn.onclick = function() {
+        if (isFavorite(makeId(name, img))) {
+            setFavorite(name, img, false);
+        } else {
+            openConfirm('fav', name, img);
+        }
+    };
+    paintHeart(heartBtn);
+    return heartBtn;
+}
+
+function paintHeart(btn) {
+    const fav = isFavorite(btn.dataset.id);
+    btn.classList.toggle('favorited', fav);
+    btn.textContent = fav ? '♥' : '♡';
+}
+
+// Keep every heart on screen in step with the favorites list
+function syncHeartButtons() {
+    document.querySelectorAll('.modal-heart-btn').forEach(paintHeart);
+    if (document.getElementById('favorites-overlay').style.display === 'flex') {
+        renderFavorites();
+    }
+}
+
+function makeCartButton(name, img, label) {
+    const cartBtn = document.createElement('button');
+    cartBtn.className = 'icon-btn modal-add-btn';
+    cartBtn.textContent = label || '🛒 Add to Cart';
+    cartBtn.onclick = function() {
+        openConfirm('cart', name, img);
+    };
+    return cartBtn;
+}
+
+/* ---------- Character modal ---------- */
+function openModal(images, title, desc) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-desc').textContent = desc;
+
+    const grid = document.getElementById('modal-grid');
+    grid.innerHTML = '';
+
+    images.forEach(function(imgSrc) {
+        const cell = document.createElement('div');
+        cell.className = 'grid-item';
+
+        const img = document.createElement('img');
+        img.src = imgSrc;
+
+        const btnRow = document.createElement('div');
+        btnRow.className = 'grid-btn-row';
+        btnRow.appendChild(makeCartButton(title, imgSrc));
+        btnRow.appendChild(makeHeartButton(title, imgSrc));
+
+        cell.appendChild(img);
+        cell.appendChild(btnRow);
+        grid.appendChild(cell);
+    });
+
+    showOverlay('modal-overlay');
+}
+
+/* ---------- Cart modal ---------- */
+function openCart() {
+    renderCart();
+    showOverlay('cart-overlay');
+}
+
+function renderCart() {
+    const list = document.getElementById('cart-list');
+    const summary = document.getElementById('cart-summary');
+    list.innerHTML = '';
+
+    if (cart.length === 0) {
+        list.appendChild(emptyState('Your cart is empty ₍ ᐢ.ˬ.ᐢ₎', 'Add some squishy friends to get started!'));
+        summary.style.display = 'none';
+        return;
+    }
+
+    cart.forEach(function(item) {
+        const row = document.createElement('div');
+        row.className = 'cart-row';
+
+        const img = document.createElement('img');
+        img.src = item.img;
+
+        const name = document.createElement('span');
+        name.className = 'cart-name';
+        name.textContent = item.name;
+
+        const qty = document.createElement('div');
+        qty.className = 'qty-controls';
+
+        const minus = document.createElement('button');
+        minus.className = 'icon-btn qty-btn';
+        minus.textContent = '−';
+        minus.setAttribute('aria-label', 'Decrease quantity');
+        minus.onclick = function() { changeQty(item.id, -1); };
+
+        const count = document.createElement('span');
+        count.className = 'qty-count';
+        count.textContent = item.qty;
+
+        const plus = document.createElement('button');
+        plus.className = 'icon-btn qty-btn';
+        plus.textContent = '+';
+        plus.setAttribute('aria-label', 'Increase quantity');
+        plus.onclick = function() { changeQty(item.id, 1); };
+
+        qty.appendChild(minus);
+        qty.appendChild(count);
+        qty.appendChild(plus);
+
+        const remove = document.createElement('button');
+        remove.className = 'icon-btn remove-btn';
+        remove.textContent = '✕ Remove';
+        remove.onclick = function() { removeFromCart(item.id); };
+
+        row.appendChild(img);
+        row.appendChild(name);
+        row.appendChild(qty);
+        row.appendChild(remove);
+        list.appendChild(row);
+    });
+
+    const total = cartCount();
+    document.getElementById('cart-total').textContent =
+        total + (total === 1 ? ' plushie' : ' plushies') + ' in your cart';
+    summary.style.display = 'flex';
+}
+
+/* ---------- Favorites modal ---------- */
+function openFavorites() {
+    renderFavorites();
+    showOverlay('favorites-overlay');
+}
+
+function renderFavorites() {
+    const grid = document.getElementById('favorites-grid');
+    grid.innerHTML = '';
+
+    if (favorites.length === 0) {
+        grid.classList.remove('modal-grid');
+        grid.appendChild(emptyState('No favorites yet ♡', 'Tap the ♡ on any plushie to save it here.'));
+        return;
+    }
+
+    grid.classList.add('modal-grid');
+    favorites.forEach(function(fav) {
+        const cell = document.createElement('div');
+        cell.className = 'grid-item';
+
+        const img = document.createElement('img');
+        img.src = fav.img;
+
+        const name = document.createElement('span');
+        name.className = 'fav-name';
+        name.textContent = fav.name;
+
+        const btnRow = document.createElement('div');
+        btnRow.className = 'grid-btn-row';
+        btnRow.appendChild(makeCartButton(fav.name, fav.img, '🛒 Add'));
+        btnRow.appendChild(makeHeartButton(fav.name, fav.img));
+
+        cell.appendChild(img);
+        cell.appendChild(name);
+        cell.appendChild(btnRow);
+        grid.appendChild(cell);
+    });
+}
+
+function emptyState(title, text) {
+    const box = document.createElement('div');
+    box.className = 'empty-state';
+    const t = document.createElement('p');
+    t.className = 'empty-title';
+    t.textContent = title;
+    const s = document.createElement('p');
+    s.textContent = text;
+    box.appendChild(t);
+    box.appendChild(s);
+    return box;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+        toast.classList.remove('show');
+    }, 1500);
+}
+
+/* ---------- Wire up header buttons ---------- */
+document.getElementById('cart-btn').addEventListener('click', openCart);
+document.getElementById('wishlist-btn').addEventListener('click', openFavorites);
+updateHeaderButtons(false, false);
+
+/* ---------- Explore by Animals carousel (home page only) ---------- */
+const animalTrack = document.getElementById('explore-track');
+if (animalTrack) {
+    const animalItems = Array.from(animalTrack.querySelectorAll('.animal-item'));
+    let activeAnimal = 0;
+
+    const selectAnimal = function(index) {
+        // wrap around so the arrows can keep cycling through every category
+        activeAnimal = (index + animalItems.length) % animalItems.length;
+
+        animalItems.forEach(function(item, i) {
+            item.classList.toggle('active', i === activeAnimal);
+        });
+
+        // slide the chosen square to the middle of the row
+        const item = animalItems[activeAnimal];
+        const target = item.offsetLeft - (animalTrack.clientWidth - item.offsetWidth) / 2;
+        animalTrack.scrollTo({ left: target, behavior: 'smooth' });
+    };
+
+    // Clicking a square follows its link to category.html?animal=...
+    document.getElementById('explore-prev').addEventListener('click', function() {
+        selectAnimal(activeAnimal - 1);
+    });
+    document.getElementById('explore-next').addEventListener('click', function() {
+        selectAnimal(activeAnimal + 1);
+    });
+
+    selectAnimal(0);
+}
+
+/* ---------- Bouncy title (home page only) ---------- */
+const bouncyTitle = document.querySelector('.bouncy-title');
+if (bouncyTitle) {
+    const text = bouncyTitle.textContent.trim();
+    bouncyTitle.setAttribute('aria-label', text); // screen readers still read the plain title
+    bouncyTitle.textContent = '';
+
+    let letterIndex = 0;
+    text.split(' ').forEach(function(word, w) {
+        // real spaces between words, so the original word-spacing still applies
+        if (w > 0) bouncyTitle.appendChild(document.createTextNode(' '));
+
+        Array.from(word).forEach(function(ch) {
+            const span = document.createElement('span');
+            span.className = 'bounce-letter';
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = ch;
+            span.style.animationDelay = (letterIndex * 0.1) + 's';
+            bouncyTitle.appendChild(span);
+            letterIndex++;
+        });
+    });
+}
+
+/* ---------- Keep the page from zooming (both pages) ----------
+   Ctrl + mouse wheel and trackpad pinch both arrive as a wheel event with ctrlKey set.
+   Ctrl+0 (reset zoom) is left alone so anyone already zoomed in can get back to normal.
+*/
+window.addEventListener('wheel', function(e) {
+    if (e.ctrlKey || e.metaKey) e.preventDefault();
+}, { passive: false });
+
+window.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '_'].includes(e.key)) {
+        e.preventDefault();
+    }
+});
+
+// Safari pinch-to-zoom
+['gesturestart', 'gesturechange'].forEach(function(type) {
+    document.addEventListener(type, function(e) { e.preventDefault(); });
+});
