@@ -105,10 +105,11 @@ function renderSummary() {
     document.getElementById('summary-shipping').textContent = shipping.fee === 0 ? 'Free' : money(shipping.fee);
     document.getElementById('summary-total').textContent = money(subtotal + shipping.fee);
 
-    const blocked = cartHasUnpricedItems();
+    const problem = cartProblem();
+    const blocked = !!problem;
     const warning = document.getElementById('summary-warning');
     warning.hidden = !blocked;
-    warning.textContent = blocked ? 'Some items no longer have a price. Remove them in your cart to place the order.' : '';
+    warning.textContent = blocked ? problem + ' (✎ Edit cart above).' : '';
     document.getElementById('place-order').disabled = blocked;
 }
 
@@ -182,7 +183,7 @@ let orderNumber = null;
 
 form.addEventListener('submit', async function(e) {
     e.preventDefault();
-    if (cart.length === 0 || cartHasUnpricedItems()) return;
+    if (cart.length === 0 || cartProblem()) return;
 
     const inputs = Array.from(form.querySelectorAll('input[name], textarea[name]')).filter(function(i) { return CHECKS[i.name]; });
     const results = inputs.map(checkField);

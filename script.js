@@ -45,6 +45,23 @@ function cartHasUnpricedItems() {
     return cartLines().some(function(line) { return line.price === null; });
 }
 
+function stockFor(item) {
+    return typeof stockOf === 'function' ? stockOf(item.name, item.img) : null;
+}
+
+// Why checkout is blocked right now, or '' when the cart is fine
+function cartProblem() {
+    if (cartHasUnpricedItems()) return 'Remove items marked "Price unavailable" to check out';
+    const soldOut = cart.some(function(item) { return stockFor(item) === 0; });
+    if (soldOut) return 'Remove plushies marked "Sold out" to check out';
+    const tooMany = cart.some(function(item) {
+        const stock = stockFor(item);
+        return stock !== null && item.qty > stock;
+    });
+    if (tooMany) return 'Some plushies have fewer in stock than in your cart. Lower the quantity to check out';
+    return '';
+}
+
 function money(n) {
     return typeof formatPrice === 'function' ? formatPrice(n) : '₱' + n;
 }
@@ -59,6 +76,22 @@ function addToCart(name, img, qty) {
     qty = qty || 1;
     const id = makeId(name, img);
     const existing = cart.find(function(item) { return item.id === id; });
+
+    // never add more than are in stock
+    const stock = stockFor({ name: name, img: img });
+    let limitMessage = '';
+    if (stock !== null) {
+        const left = stock - (existing ? existing.qty : 0);
+        if (left <= 0) {
+            showToast(stock === 0 ? 'Sorry, ' + name + ' is sold out ♡' : 'You already have all ' + stock + ' in your cart ♡');
+            return;
+        }
+        if (qty > left) {
+            qty = left;
+            limitMessage = 'Only ' + left + ' left, added ' + left + ' to Cart 🛒';
+        }
+    }
+
     if (existing) {
         existing.qty += qty;
     } else {
@@ -67,12 +100,17 @@ function addToCart(name, img, qty) {
     saveState();
     updateHeaderButtons(true, false);
     notifyCartChanged();
-    showToast('Added ' + qty + ' to Cart 🛒');
+    showToast(limitMessage || 'Added ' + qty + ' to Cart 🛒');
 }
 
 function changeQty(id, delta) {
     const item = cart.find(function(i) { return i.id === id; });
     if (!item) return;
+    const stock = stockFor(item);
+    if (delta > 0 && stock !== null && item.qty + delta > stock) {
+        showToast('Only ' + stock + ' in stock ♡');
+        return;
+    }
     item.qty += delta;
     if (item.qty <= 0) {
         removeFromCart(id);
@@ -191,7 +229,11 @@ function openConfirm(type, name, img) {
     updateConfirmPrice();
 
     showOverlay('confirm-overlay');
-    if (isCart) document.getElementById('confirm-qty-input').select();
+    // pre-select the quantity for keyboard users on computers; on touch screens this would pop
+    // the on-screen keyboard up over the pop-up, so they use the − / + buttons instead
+    if (isCart && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.getElementById('confirm-qty-input').select();
+    }
 }
 
 // "₱899.00 each · Total ₱1,798.00" under the question, kept in step with the quantity
@@ -216,14 +258,24 @@ function updateConfirmPrice() {
         : money(price);
 }
 
+// most the shopper can pick in the Add to Cart pop-up: what's left in stock (99 if not tracked)
+function confirmMaxQty() {
+    const a = pendingAction;
+    if (!a || a.type !== 'cart') return 99;
+    const stock = stockFor(a);
+    if (stock === null) return 99;
+    const existing = cart.find(function(item) { return item.id === makeId(a.name, a.img); });
+    return Math.max(1, stock - (existing ? existing.qty : 0));
+}
+
 function readConfirmQty() {
     const n = parseInt(document.getElementById('confirm-qty-input').value, 10);
     if (isNaN(n) || n < 1) return 1;
-    return Math.min(n, 99);
+    return Math.min(n, confirmMaxQty());
 }
 
 function stepConfirmQty(delta) {
-    const n = Math.max(1, Math.min(99, readConfirmQty() + delta));
+    const n = Math.max(1, Math.min(confirmMaxQty(), readConfirmQty() + delta));
     document.getElementById('confirm-qty-input').value = n;
     updateConfirmPrice();
 }
@@ -281,6 +333,12 @@ function makeCartButton(name, img, label) {
     const cartBtn = document.createElement('button');
     cartBtn.className = 'icon-btn modal-add-btn';
     cartBtn.textContent = label || '🛒 Add to Cart';
+    if (typeof isSoldOut === 'function' && isSoldOut(name, img)) {
+        cartBtn.textContent = 'Sold out';
+        cartBtn.disabled = true;
+        cartBtn.classList.add('sold-out-btn');
+        return cartBtn;
+    }
     cartBtn.onclick = function() {
         openConfirm('cart', name, img);
     };
@@ -296,35 +354,6 @@ function priceLabel(name, img, className) {
     return el;
 }
 
-/* ---------- Character modal ---------- */
-function openModal(images, title, desc) {
-    document.getElementById('modal-title').textContent = title;
-    document.getElementById('modal-desc').textContent = desc;
-
-    const grid = document.getElementById('modal-grid');
-    grid.innerHTML = '';
-
-    images.forEach(function(imgSrc) {
-        const cell = document.createElement('div');
-        cell.className = 'grid-item';
-
-        const img = document.createElement('img');
-        img.src = imgSrc;
-
-        const btnRow = document.createElement('div');
-        btnRow.className = 'grid-btn-row';
-        btnRow.appendChild(makeCartButton(title, imgSrc));
-        btnRow.appendChild(makeHeartButton(title, imgSrc));
-
-        cell.appendChild(img);
-        const price = priceLabel(title, imgSrc, 'grid-price');
-        if (price) cell.appendChild(price);
-        cell.appendChild(btnRow);
-        grid.appendChild(cell);
-    });
-
-    showOverlay('modal-overlay');
-}
 
 /* ---------- Cart modal ---------- */
 function openCart() {
@@ -347,18 +376,20 @@ function renderCart() {
         const row = document.createElement('div');
         row.className = 'cart-row';
 
-        const img = document.createElement('img');
-        img.src = item.img;
+        const img = linkToProduct(item.name, makeImg(item.img));
 
         const info = document.createElement('div');
         info.className = 'cart-info';
-        const name = document.createElement('span');
-        name.className = 'cart-name';
+        const name = linkToProduct(item.name, document.createElement('span'));
+        name.classList.add('cart-name');
         name.textContent = item.name;
         const unit = document.createElement('span');
         unit.className = 'cart-unit-price';
         const price = typeof priceOf === 'function' ? priceOf(item.name, item.img) : null;
         unit.textContent = price === null ? 'Price unavailable' : money(price) + ' each';
+        const stock = stockFor(item);
+        if (stock === 0) unit.textContent += ' · Sold out';
+        else if (stock !== null && item.qty > stock) unit.textContent += ' · Only ' + stock + ' in stock';
         info.appendChild(name);
         info.appendChild(unit);
 
@@ -407,14 +438,13 @@ function renderCart() {
         total + (total === 1 ? ' plushie' : ' plushies') + ' in your cart';
     document.getElementById('cart-subtotal').textContent = money(cartSubtotal());
 
-    // can't check out while something has no price
-    const blocked = cartHasUnpricedItems();
+    // can't check out while something has no price or isn't in stock
+    const problem = cartProblem();
+    const blocked = !!problem;
     const checkoutBtn = document.getElementById('checkout-btn');
     checkoutBtn.classList.toggle('disabled', blocked);
     checkoutBtn.setAttribute('aria-disabled', blocked);
-    document.getElementById('cart-note').textContent = blocked
-        ? 'Remove items marked "Price unavailable" to check out'
-        : 'Shipping is added at checkout';
+    document.getElementById('cart-note').textContent = problem || 'Shipping is added at checkout';
     summary.style.display = 'flex';
 }
 
@@ -439,11 +469,10 @@ function renderFavorites() {
         const cell = document.createElement('div');
         cell.className = 'grid-item';
 
-        const img = document.createElement('img');
-        img.src = fav.img;
+        const img = linkToProduct(fav.name, makeImg(fav.img));
 
-        const name = document.createElement('span');
-        name.className = 'fav-name';
+        const name = linkToProduct(fav.name, document.createElement('span'));
+        name.classList.add('fav-name');
         name.textContent = fav.name;
 
         const btnRow = document.createElement('div');
@@ -458,6 +487,23 @@ function renderFavorites() {
         cell.appendChild(btnRow);
         grid.appendChild(cell);
     });
+}
+
+function makeImg(src) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    return img;
+}
+
+// wraps a cart / favorites picture or name in a link to that plushie's page
+function linkToProduct(name, node) {
+    if (typeof productUrl !== 'function' || typeof findProduct !== 'function' || !findProduct(name)) return node;
+    const a = document.createElement('a');
+    a.href = productUrl(name);
+    a.className = 'product-link';
+    a.appendChild(node);
+    return a;
 }
 
 function emptyState(title, text) {
@@ -546,9 +592,11 @@ if (bouncyTitle) {
     });
 }
 
-/* ---------- Keep the page from zooming (both pages) ----------
+/* ---------- Keep the page from zooming with the mouse/keyboard (computers only) ----------
    Ctrl + mouse wheel and trackpad pinch both arrive as a wheel event with ctrlKey set.
    Ctrl+0 (reset zoom) is left alone so anyone already zoomed in can get back to normal.
+   Pinch-zoom on phones and tablets is left ON on purpose: shoppers use it to look closely
+   at product photos, and people with low vision rely on it.
 */
 window.addEventListener('wheel', function(e) {
     if (e.ctrlKey || e.metaKey) e.preventDefault();
@@ -560,10 +608,6 @@ window.addEventListener('keydown', function(e) {
     }
 });
 
-// Safari pinch-to-zoom
-['gesturestart', 'gesturechange'].forEach(function(type) {
-    document.addEventListener(type, function(e) { e.preventDefault(); });
-});
 
 /* ---------- Search bar (every page) ---------- */
 document.querySelectorAll('.search-bar').forEach(function(form) {
@@ -585,7 +629,10 @@ window.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.container .item').forEach(function(item) {
         const name = item.querySelector('.dt').textContent.trim();
         const label = priceLabel(name, null, 'item-price');
-        if (label) item.appendChild(label);
+        if (label) {
+            if (isSoldOut(name)) label.textContent += ' · Sold out';
+            item.appendChild(label);
+        }
     });
 });
 

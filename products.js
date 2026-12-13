@@ -2,29 +2,42 @@
 
 /* The Sanrio characters shown on the home page.
    If you add or change one on the home page, update it here too so search can find it.
-   PRICES ARE PLACEHOLDERS: change each "price" to your real selling price (in pesos).
-   You can also add oldPrice (e.g. oldPrice: 1099) to show it as on sale. */
+
+   PLACEHOLDERS: "price", "size" and "stock" below are made-up examples. Change them to your real ones:
+     price    your selling price in pesos
+     size     shown on the product page, e.g. "25 cm tall"
+     stock    how many you have. 0 shows "Sold out" and turns off Add to Cart; 1–3 shows "Only 2 left!".
+              Leave stock out completely if you don't want to track it.
+   Optional extras for any plushie:
+     oldPrice   e.g. oldPrice: 1099 to show it as on sale
+     photos     more pictures for its product page, e.g. photos: ["image/kuromi-back.jpg", "image/kuromi-side.jpg"]
+     material   e.g. "Soft polyester plush" (otherwise DEFAULT_DETAILS below is used)
+     care       e.g. "Hand wash only" (otherwise DEFAULT_DETAILS below is used)
+   Each product page's link is made from its name, e.g. product.html?id=hello-kitty */
 const SANRIO_PLUSHIES = [
-    { name: "My Melody", price: 899, img: "image/cute angelic my melody pfp♡✙ς.jpg", desc: "Born at the forest in Mariland, the hood her grandma made is the hallmark of My Melody. She is cheerful and her long ears are antennas for friendship.", tags: "bunny rabbit pink" },
-    { name: "Kuromi", price: 899, img: "image/kuromi, sanrio, cute, aesthetic.png", desc: "She may appear rowdy and free-spirited, but Kuromi is actually quite girly on the inside. Her favourite food is pickled onions.", tags: "bunny rabbit imp black" },
-    { name: "Cinnamoroll", price: 899, img: "image/download.jpg", desc: "A boy puppy born far away and high above the clouds, Cinnamoroll has big ears and a curly tail. He can fly by flapping his big ears.", tags: "dog puppy white blue" },
-    { name: "Hello Kitty", price: 999, img: "image/hellokitty(1).jpg", desc: "Born in the suburbs of London, Hello Kitty wears a red ribbon on her left ear and has a twin sister, Mimmy. She always says, You can never have too many friends!", tags: "cat kitten white bow" },
-    { name: "Pompompurin", price: 849, img: "image/Pompompurin.jpg", desc: "A laidback golden retriever boy, Pompompurin's trademark is his burnt brown beret. His favourite food is mama's pudding.", tags: "dog puppy golden retriever yellow" },
-    { name: "Keropi", price: 749, img: "image/keropi1.jpg", desc: "Residing at the Donut Pond with his family, Keroppi is full of energy and popular with all the folks in Donut Pond.", tags: "frog green" },
-    { name: "Bad Badtz-Maru", price: 749, img: "image/maru.jpg", desc: "Born in Oahu, Hawaii, Badtz-maru is a mischievous penguin boy. He attracts lots of attention when he walks Pochi the alligator.", tags: "penguin black" },
-    { name: "Little Twin Stars", price: 1099, img: "image/little twin stars.jpg", desc: "Born in a galaxy far, far away on Compassion Star, Kiki and Lala are two tiny twin stars.", tags: "star stars twins" },
-    { name: "Tuxedo Sam", price: 749, img: "image/tuxedo(1).jpg", desc: "Born on Tuxedo Island in Antarctica, Tuxedo Sam is an emperor penguin boy with a collection of 365 bow ties.", tags: "penguin bow tie" },
-    { name: "Pochacco", price: 799, img: "image/pochacco꒱.jpg", desc: "Born in Uguisu Alley on the outskirts of Fuwafuwa Town, Pochacco is a curious boy dog who likes going for walks.", tags: "dog puppy white" },
-    { name: "Hangyodon", price: 699, img: "image/hangyodon.jpg", desc: "Born as a merman in China, Hangyodon is great at making people laugh. He is best friends with Sayuri, the octopus.", tags: "fish merman green" },
-    { name: "Pekkle", price: 699, img: "image/pekkle(1).jpg", desc: "Born in Cairns, Australia, Pekkle is a nice, gentle boy duck who is learning to swim from Pitch, the fish.", tags: "duck white" },
-    { name: "Gudetama", price: 599, img: "image/Sanrio Toys _ Sanrio Gudetama Yellow And White Plush _ Color_ White_Yellow _ Size_ Osbb.jpg", desc: "Like an egg, Gudetama has no gender. It never eats and never gets hungry, but it likes to sip soy sauce.", tags: "egg yellow lazy" },
-    { name: "Aggretsuko", price: 949, img: "image/Sanrio Toys _ Nwt Sealed Gund Stuffed Sanrio Aggretsuko.jpg", desc: "A red panda who works in accounting, Aggretsuko copes with her true feelings by going to karaoke and singing death metal.", tags: "red panda panda" }
+    { name: "My Melody", price: 899, img: "image/cute angelic my melody pfp♡✙ς.jpg", desc: "Born at the forest in Mariland, the hood her grandma made is the hallmark of My Melody. She is cheerful and her long ears are antennas for friendship.", tags: "bunny rabbit pink", size: "25 cm tall", stock: 12 },
+    { name: "Kuromi", price: 899, img: "image/kuromi, sanrio, cute, aesthetic.png", desc: "She may appear rowdy and free-spirited, but Kuromi is actually quite girly on the inside. Her favourite food is pickled onions.", tags: "bunny rabbit imp black", size: "25 cm tall", stock: 10 },
+    { name: "Cinnamoroll", price: 899, img: "image/download.jpg", desc: "A boy puppy born far away and high above the clouds, Cinnamoroll has big ears and a curly tail. He can fly by flapping his big ears.", tags: "dog puppy white blue", size: "28 cm tall", stock: 8 },
+    { name: "Hello Kitty", price: 999, img: "image/hellokitty(1).jpg", desc: "Born in the suburbs of London, Hello Kitty wears a red ribbon on her left ear and has a twin sister, Mimmy. She always says, You can never have too many friends!", tags: "cat kitten white bow", size: "30 cm tall", stock: 15 },
+    { name: "Pompompurin", price: 849, img: "image/Pompompurin.jpg", desc: "A laidback golden retriever boy, Pompompurin's trademark is his burnt brown beret. His favourite food is mama's pudding.", tags: "dog puppy golden retriever yellow", size: "25 cm tall", stock: 6 },
+    { name: "Keropi", price: 749, img: "image/keropi1.jpg", desc: "Residing at the Donut Pond with his family, Keroppi is full of energy and popular with all the folks in Donut Pond.", tags: "frog green", size: "22 cm tall", stock: 9 },
+    { name: "Bad Badtz-Maru", price: 749, img: "image/maru.jpg", desc: "Born in Oahu, Hawaii, Badtz-maru is a mischievous penguin boy. He attracts lots of attention when he walks Pochi the alligator.", tags: "penguin black", size: "22 cm tall", stock: 7 },
+    { name: "Little Twin Stars", price: 1099, img: "image/little twin stars.jpg", desc: "Born in a galaxy far, far away on Compassion Star, Kiki and Lala are two tiny twin stars.", tags: "star stars twins", size: "2 plushies, 20 cm tall each", stock: 2 },
+    { name: "Tuxedo Sam", price: 749, img: "image/tuxedo(1).jpg", desc: "Born on Tuxedo Island in Antarctica, Tuxedo Sam is an emperor penguin boy with a collection of 365 bow ties.", tags: "penguin bow tie", size: "22 cm tall", stock: 5 },
+    { name: "Pochacco", price: 799, img: "image/pochacco꒱.jpg", desc: "Born in Uguisu Alley on the outskirts of Fuwafuwa Town, Pochacco is a curious boy dog who likes going for walks.", tags: "dog puppy white", size: "24 cm tall", stock: 11 },
+    { name: "Hangyodon", price: 699, img: "image/hangyodon.jpg", desc: "Born as a merman in China, Hangyodon is great at making people laugh. He is best friends with Sayuri, the octopus.", tags: "fish merman green", size: "22 cm tall", stock: 4 },
+    { name: "Pekkle", price: 699, img: "image/pekkle(1).jpg", desc: "Born in Cairns, Australia, Pekkle is a nice, gentle boy duck who is learning to swim from Pitch, the fish.", tags: "duck white", size: "20 cm tall", stock: 6 },
+    { name: "Gudetama", price: 599, img: "image/Sanrio Toys _ Sanrio Gudetama Yellow And White Plush _ Color_ White_Yellow _ Size_ Osbb.jpg", desc: "Like an egg, Gudetama has no gender. It never eats and never gets hungry, but it likes to sip soy sauce.", tags: "egg yellow lazy", size: "18 cm wide", stock: 14 },
+    { name: "Aggretsuko", price: 949, img: "image/Sanrio Toys _ Nwt Sealed Gund Stuffed Sanrio Aggretsuko.jpg", desc: "A red panda who works in accounting, Aggretsuko copes with her true feelings by going to karaoke and singing death metal.", tags: "red panda panda", size: "25 cm tall", stock: 3 }
 ];
 
 /* Category products.
    Add products to a category's list like this:
-   { name: 'Boba the Giant Panda', img: 'image/panda.jpg', price: 1299, oldPrice: 1599 }
+   { name: 'Boba the Giant Panda', img: 'image/panda.jpg', price: 1299, oldPrice: 1599,
+     desc: 'A big, huggable panda...', size: '40 cm tall', stock: 5 }
    oldPrice is optional: when it's there the card shows a "Sale" badge.
+   desc, size, stock, photos, material and care work the same as for the Sanrio plushies above.
+   Every plushie needs its own name: the name is used for its product page link.
 */
 const CATEGORIES = {
     bears:     { name: 'Bears',     subtitle: 'Big, cuddly and ready for bear hugs',  products: [] },
@@ -44,6 +57,15 @@ const CATEGORIES = {
 
 const CURRENCY = '₱';
 
+/* Shown on a product page when a plushie doesn't have its own material / care text */
+const DEFAULT_DETAILS = {
+    material: 'Super-soft polyester plush with polyester fibre filling',
+    care: 'Surface wash with a damp cloth and mild soap. Air dry. Not suitable for the washing machine.'
+};
+
+/* Stock label rules: at or below this number the page says "Only N left!" */
+const LOW_STOCK = 3;
+
 /* ---------- Shop settings for checkout (change these to suit your shop) ---------- */
 const SHIPPING_OPTIONS = [
     { id: 'standard', name: 'Standard Delivery', detail: '3–5 business days', fee: 120 },
@@ -61,6 +83,44 @@ const PAYMENT_METHODS = [
    Paste it between the quotes, e.g. 'https://script.google.com/macros/s/AKfy.../exec'
    While it's null, orders are only saved in the shopper's own browser and the confirmation says "Test mode". */
 const ORDER_ENDPOINT = null;
+
+/* ---------- Product pages: links, lookup and stock ---------- */
+// "Bad Badtz-Maru" -> "bad-badtz-maru"
+function slugify(name) {
+    return String(name).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+// Every plushie with where it belongs: { product, group, categorySlug }
+function allProductEntries() {
+    const list = SANRIO_PLUSHIES.map(function(p) {
+        return { product: p, group: 'Sanrio', categorySlug: null };
+    });
+    Object.keys(CATEGORIES).forEach(function(slug) {
+        CATEGORIES[slug].products.forEach(function(p) {
+            list.push({ product: p, group: CATEGORIES[slug].name, categorySlug: slug });
+        });
+    });
+    return list;
+}
+
+function productUrl(name) {
+    return 'product.html?id=' + encodeURIComponent(slugify(name));
+}
+
+function findProductBySlug(slug) {
+    return allProductEntries().find(function(e) { return slugify(e.product.name) === slug; }) || null;
+}
+
+// Number in stock, or null when stock isn't tracked for that plushie
+function stockOf(name, img) {
+    const p = findProduct(name, img);
+    return p && typeof p.stock === 'number' ? Math.max(0, Math.floor(p.stock)) : null;
+}
+
+function isSoldOut(name, img) {
+    return stockOf(name, img) === 0;
+}
 
 /* ---------- Price lookup (used by the cart and checkout) ---------- */
 // Finds the current price of a cart item, so the cart always shows today's prices
@@ -91,18 +151,21 @@ function buildProductCard(p, animate) {
     card.className = 'product-card';
     if (animate) card.classList.add('pop');
 
-    const imgWrap = document.createElement('div');
+    // picture and name open the plushie's own page
+    const imgWrap = document.createElement('a');
     imgWrap.className = 'product-img';
+    imgWrap.href = productUrl(p.name);
     const img = document.createElement('img');
     img.src = p.img;
     img.alt = p.name;
     imgWrap.appendChild(img);
 
     const onSale = p.price != null && p.oldPrice && p.oldPrice > p.price;
-    if (onSale) {
+    const soldOut = p.stock === 0;
+    if (onSale || soldOut) {
         const badge = document.createElement('span');
-        badge.className = 'sale-badge';
-        badge.textContent = 'Sale';
+        badge.className = 'sale-badge' + (soldOut ? ' sold-out-badge' : '');
+        badge.textContent = soldOut ? 'Sold out' : 'Sale';
         imgWrap.appendChild(badge);
     }
     card.appendChild(imgWrap);
@@ -114,8 +177,9 @@ function buildProductCard(p, animate) {
         card.appendChild(group);
     }
 
-    const name = document.createElement('span');
+    const name = document.createElement('a');
     name.className = 'product-name';
+    name.href = productUrl(p.name);
     name.textContent = p.name;
     card.appendChild(name);
 
@@ -147,7 +211,7 @@ function buildProductCard(p, animate) {
 function allPlushies() {
     const list = SANRIO_PLUSHIES.map(function(p) {
         return {
-            name: p.name, img: p.img, price: p.price, oldPrice: p.oldPrice, group: 'Sanrio',
+            name: p.name, img: p.img, price: p.price, oldPrice: p.oldPrice, stock: p.stock, group: 'Sanrio',
             text: [p.name, p.desc, p.tags, 'sanrio'].join(' ')
         };
     });
@@ -155,7 +219,7 @@ function allPlushies() {
         const cat = CATEGORIES[slug];
         cat.products.forEach(function(p) {
             list.push({
-                name: p.name, img: p.img, price: p.price, oldPrice: p.oldPrice, group: cat.name,
+                name: p.name, img: p.img, price: p.price, oldPrice: p.oldPrice, stock: p.stock, group: cat.name,
                 text: [p.name, p.desc || '', p.tags || '', cat.name, slug].join(' ')
             });
         });

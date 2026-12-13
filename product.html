@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bago.css">
+    <link rel="icon" type="image/jpg" href="image/cute angelic my melody pfp♡✙ς.jpg">
+    <title>Plushies Paradise -`♡´-</title>
+</head>
+
+<body>
+    <hr id="dash">
+
+    <div class="search-row">
+        <form class="search-bar" action="search.html" method="get" role="search">
+            <input type="search" name="q" class="search-input" placeholder="Search plushies..." aria-label="Search plushies" autocomplete="off">
+            <button type="submit" class="search-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                Search
+            </button>
+        </form>
+
+        <div class="header-buttons">
+            <button class="icon-btn" id="wishlist-btn" aria-label="View favorites"><span class="heart-icon">♡</span><span class="count-badge hidden" id="wishlist-count">0</span></button>
+            <button class="icon-btn" id="cart-btn">🛒 View Cart<span class="count-badge hidden" id="cart-count">0</span></button>
+        </div>
+    </div>
+
+    <div class="header-bar">
+        <a href="bago.html" class="back-btn icon-btn">‹ Home</a>
+
+        <h1 id="title"><a href="bago.html" class="title-link">Plushies Paradise</a></h1>
+
+        <div id="toast"></div>
+
+    </div>
+
+    <hr id="dash">
+
+    <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+
+    <!-- filled in by product.js -->
+    <div id="product-view" class="product-view" hidden>
+        <div class="product-gallery">
+            <div class="gallery-main">
+                <img id="gallery-main-img" src="" alt="">
+                <span id="product-badge" class="sale-badge" hidden></span>
+            </div>
+            <div id="gallery-thumbs" class="gallery-thumbs" hidden></div>
+        </div>
+
+        <div class="product-info">
+            <span id="product-group" class="product-group"></span>
+            <h2 id="product-name" class="product-title"></h2>
+            <div class="product-page-price">
+                <span id="product-price"></span>
+                <s id="product-old-price" class="product-old-price" hidden></s>
+            </div>
+            <p id="product-stock" class="stock-label" hidden></p>
+            <p id="product-desc" class="product-desc"></p>
+
+            <div class="buy-row">
+                <div class="confirm-qty product-qty" id="product-qty">
+                    <button type="button" class="icon-btn qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+                    <input type="number" id="product-qty-input" class="qty-input" value="1" min="1" max="99" aria-label="Quantity">
+                    <button type="button" class="icon-btn qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" id="product-add" class="icon-btn modal-add-btn confirm-yes product-add-btn">🛒 Add to Cart</button>
+            </div>
+            <p id="product-buy-note" class="product-buy-note" hidden></p>
+
+            <dl class="product-details">
+                <div><dt>Size</dt><dd id="detail-size"></dd></div>
+                <div><dt>Material</dt><dd id="detail-material"></dd></div>
+                <div><dt>Care</dt><dd id="detail-care"></dd></div>
+                <div><dt>Delivery</dt><dd id="detail-delivery"></dd></div>
+            </dl>
+        </div>
+    </div>
+
+    <!-- shown when the link doesn't match any plushie -->
+    <div id="product-missing" class="no-results" hidden>
+        <p class="no-results-title">Plushie not found ₍ ᐢ.ˬ.ᐢ₎</p>
+        <p>It may have moved or been renamed. Try searching for it instead.</p>
+        <a href="bago.html" class="icon-btn modal-add-btn checkout-btn">Back to home ♡</a>
+    </div>
+
+    <section id="related" class="related" hidden>
+        <h2 class="explore-title">You may also like ♡</h2>
+        <div id="related-grid" class="product-grid view-comfy related-grid"></div>
+    </section>
+
+<div id="cart-overlay" class="modal-overlay" onclick="closeModal('cart-overlay')">
+    <div class="modal-box modal-box-small" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('cart-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2>Your Cart 🛒</h2>
+            <div id="cart-list" class="cart-list"></div>
+            <div id="cart-summary" class="cart-summary">
+                <div class="cart-totals">
+                    <p id="cart-total"></p>
+                    <p class="cart-subtotal">Subtotal: <strong id="cart-subtotal"></strong></p>
+                    <p id="cart-note" class="cart-note"></p>
+                </div>
+                <div class="cart-actions">
+                    <button class="icon-btn modal-add-btn" onclick="clearCart()">Clear Cart</button>
+                    <a href="checkout.html" id="checkout-btn" class="icon-btn modal-add-btn checkout-btn">Checkout ♡</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="confirm-overlay" class="modal-overlay confirm-overlay" onclick="closeModal('confirm-overlay')">
+    <div class="modal-box modal-box-confirm" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('confirm-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2 id="confirm-title"></h2>
+            <img id="confirm-img" class="confirm-img" alt="">
+            <p id="confirm-text"></p>
+            <div id="confirm-qty" class="qty-controls confirm-qty">
+                <button class="icon-btn qty-btn" onclick="stepConfirmQty(-1)" aria-label="Decrease quantity">−</button>
+                <input type="number" id="confirm-qty-input" class="qty-input" value="1" min="1" max="99" aria-label="Quantity">
+                <button class="icon-btn qty-btn" onclick="stepConfirmQty(1)" aria-label="Increase quantity">+</button>
+            </div>
+            <div class="confirm-actions">
+                <button class="icon-btn modal-add-btn" onclick="closeModal('confirm-overlay')">Cancel</button>
+                <button class="icon-btn modal-add-btn confirm-yes" id="confirm-yes" onclick="confirmAction()"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="favorites-overlay" class="modal-overlay" onclick="closeModal('favorites-overlay')">
+    <div class="modal-box modal-box-small" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('favorites-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2>Your Favorites ♥</h2>
+            <div id="favorites-grid" class="modal-grid"></div>
+        </div>
+    </div>
+</div>
+
+    <br>
+    <br>
+    <br>
+
+<footer>
+            <hr id="footer">
+    <p>CONTACT US</p>   
+    <p>+639942004898</p>
+    <p>plushiesparadise@gmail.com</p>
+    <p>© 2026 Plushies Paradise</p>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="products.js"></script>
+<script src="product.js"></script>
+</body>
+</html>
