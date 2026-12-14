@@ -2391,6 +2391,54 @@ a.product-name:hover,
     }
 }
 
+/* ---------- Product page: Back button beside the photo ---------- */
+/* same width and side padding as the photo + details below, so Back starts at the photo's left edge */
+.product-topbar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 1100px;
+    margin: 20px auto 18px;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.product-topbar .breadcrumb {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    min-width: 0;
+}
+
+.back-btn.product-back {
+    position: static;
+    flex-shrink: 0;
+    margin: 0;
+    transform: none;
+}
+
+.back-btn.product-back:hover {
+    transform: scale(1.1);
+}
+
+/* wide screens: Back sits to the LEFT of the photo, level with its top edge
+   (the bar's 30px side padding is where the photo starts; 18px below the bar is the photo's top).
+   From 1400px there's clear room between the photo and the side lace; narrower screens keep it above the photo. */
+@media (min-width: 1400px) {
+    .product-topbar {
+        position: relative;
+    }
+
+    .back-btn.product-back {
+        position: absolute;
+        top: calc(100% + 18px);
+        left: auto;   /* the header back button's left: 30px would otherwise win over right */
+        right: calc(100% - 30px + 22px);
+        width: max-content;   /* keep its normal size instead of squeezing into the gap */
+        white-space: nowrap;
+    }
+}
+
 /* =====================================================================
    Phones and tablets
    Wide screens (over 1340px) keep the original desktop layout exactly.
@@ -2516,6 +2564,11 @@ a.product-name:hover,
     }
 
     .breadcrumb {
+        padding: 0 16px;
+        max-width: 560px;
+    }
+
+    .product-topbar {
         padding: 0 16px;
         max-width: 560px;
     }
@@ -2865,6 +2918,12 @@ a.product-name:hover,
         padding: 0 4px;
         margin: 14px auto 12px;
         font-size: 12px;
+    }
+
+    .product-topbar {
+        padding: 0 4px;
+        margin: 14px auto 12px;
+        gap: 12px;
     }
 
     .product-view {

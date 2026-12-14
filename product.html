@@ -39,7 +39,6 @@
     </div>
 
     <div class="header-bar">
-        <a href="index.html" class="back-btn icon-btn">‹ Home</a>
 
         <h1 id="title"><a href="index.html" class="title-link">Plushies Paradise</a></h1>
 
@@ -49,7 +48,11 @@
 
     <hr id="dash">
 
-    <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+    <!-- Back button at the top-left corner of the photo, then Home › Sanrio › Keropi -->
+    <div class="product-topbar">
+        <a href="index.html" class="back-btn icon-btn product-back">‹ Home</a>
+        <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+    </div>
 
     <!-- filled in by product.js -->
     <div id="product-view" class="product-view" hidden>

@@ -4,7 +4,9 @@
 const slug = new URLSearchParams(window.location.search).get('animal');
 const category = CATEGORIES[slug];
 
-let currentSort = 'featured';
+// the sort choice is remembered for each category while the shopper browses (so Back keeps it)
+const sortKey = 'plushies-sort:' + slug;
+let currentSort = sessionStorage.getItem(sortKey) || 'featured';
 let currentView = localStorage.getItem('plushies-grid-view') === 'compact' ? 'compact' : 'comfy';
 
 /* ---------- Render ---------- */
@@ -74,6 +76,7 @@ sortBtn.addEventListener('click', function(e) {
 sortMenu.querySelectorAll('.sort-option').forEach(function(opt) {
     opt.addEventListener('click', function() {
         currentSort = opt.dataset.sort;
+        sessionStorage.setItem(sortKey, currentSort);
         sortMenu.querySelectorAll('.sort-option').forEach(function(o) {
             o.classList.toggle('active', o === opt);
         });
@@ -96,5 +99,14 @@ document.title = pageName + ' | Plushies Paradise -`♡´-';
 document.getElementById('category-title').textContent = category ? category.name + ' 𐙚' : 'Oops!';
 document.querySelector('#category-subtitle i').textContent = category ? category.subtitle : '';
 
+// show the remembered sort choice in the menu
+sortMenu.querySelectorAll('.sort-option').forEach(function(o) {
+    const on = o.dataset.sort === currentSort;
+    o.classList.toggle('active', on);
+    if (on) document.getElementById('sort-label').textContent = o.textContent;
+});
+
 setView(currentView, false);
-renderProducts(true);
+// pop the cards in on a fresh visit, but not when coming Back, so the page looks just as it was left
+const navType = (performance.getEntriesByType('navigation')[0] || {}).type;
+renderProducts(navType !== 'back_forward');

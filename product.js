@@ -217,3 +217,21 @@ if (!entry) {
     el('product-view').hidden = false;
     renderRelated(entry);
 }
+
+/* ---------- "‹ Back" button ----------
+   Came here from another page of the shop (home, a category, search, the cart...)?
+   Then the top-left button says "‹ Back" and returns there, at the same spot with the same sort/filter.
+   Opened from outside (a shared link, a new tab)? It stays "‹ Home". */
+(function() {
+    const btn = document.querySelector('.back-btn');
+    if (!btn || !document.referrer || history.length < 2) return;
+    let from;
+    try { from = new URL(document.referrer); } catch (err) { return; }
+    if (from.origin !== location.origin || from.href === location.href) return;
+    btn.textContent = '‹ Back';
+    btn.setAttribute('aria-label', 'Go back to the previous page');
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        history.back();
+    });
+})();

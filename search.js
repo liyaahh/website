@@ -24,8 +24,10 @@ if (!query) {
         noResults.hidden = false;
     } else {
         summary.textContent = results.length + (results.length === 1 ? ' plushie' : ' plushies') + ' found';
+        // pop the cards in on a fresh search, but not when coming Back
+        const navType = (performance.getEntriesByType('navigation')[0] || {}).type;
         results.forEach(function(p) {
-            resultsGrid.appendChild(buildProductCard(p, true));
+            resultsGrid.appendChild(buildProductCard(p, navType !== 'back_forward'));
         });
     }
 }

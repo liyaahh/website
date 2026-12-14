@@ -768,3 +768,46 @@ window.addEventListener('DOMContentLoaded', function() {
         });
     }
 })();
+
+/* ---------- Back button: return to exactly where the shopper was ----------
+   Every page remembers its scroll position (and the Explore row's position) when the shopper leaves.
+   Going Back, or reloading, puts them right where they were, after the page has drawn its plushies.
+   Sort/filter choices are remembered by home.js and category.js. */
+(function() {
+    const key = 'plushies-place:' + location.pathname + location.search;
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const returning = nav && (nav.type === 'back_forward' || nav.type === 'reload');
+
+    // we restore the position ourselves, because the plushie grids are drawn by script after loading
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    function save() {
+        const track = document.getElementById('explore-track');
+        sessionStorage.setItem(key, JSON.stringify({ y: window.scrollY, explore: track ? track.scrollLeft : 0 }));
+    }
+    window.addEventListener('pagehide', save);
+    // also save just before following a link, in case the browser skips pagehide
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('a[href]')) save();
+    }, true);
+
+    if (!returning) return;
+    let place = null;
+    try { place = JSON.parse(sessionStorage.getItem(key)); } catch (err) { place = null; }
+    if (!place) return;
+
+    let userScrolled = false;
+    function restore() {
+        if (userScrolled) return;
+        window.scrollTo({ top: place.y, behavior: 'instant' });
+        const track = document.getElementById('explore-track');
+        if (track && place.explore) track.scrollTo({ left: place.explore, behavior: 'instant' });
+    }
+    // once the page's own scripts have drawn the grid, then again when fonts and pictures have settled
+    window.addEventListener('DOMContentLoaded', function() { requestAnimationFrame(restore); });
+    window.addEventListener('load', function() { requestAnimationFrame(restore); });
+    // stop correcting the moment the shopper scrolls by themselves
+    ['wheel', 'touchstart', 'keydown'].forEach(function(type) {
+        window.addEventListener(type, function() { userScrolled = true; }, { once: true, passive: true });
+    });
+})();
