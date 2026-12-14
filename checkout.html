@@ -82,12 +82,23 @@
         <a href="index.html" class="icon-btn modal-add-btn checkout-btn">Continue shopping ♡</a>
     </div>
 
+    <!-- shown when nobody is logged in: an account is needed to order -->
+    <div id="checkout-login" class="no-results checkout-login" hidden>
+        <p class="no-results-title">Log in to check out ♡</p>
+        <p>Your orders are saved to your account, so you can see them any time and get updates when they ship. Your cart will be waiting right here.</p>
+        <div class="checkout-login-btns">
+            <a href="account.html?next=checkout.html" class="icon-btn modal-add-btn checkout-btn">Log in</a>
+            <a href="account.html?next=checkout.html&amp;mode=signup" class="icon-btn checkout-btn">Sign up</a>
+        </div>
+    </div>
+
     <div id="checkout-layout" class="checkout-layout">
         <form id="checkout-form" class="checkout-form" novalidate>
             <!-- spam trap: hidden from people, bots fill it in -->
             <input type="text" name="website" class="trap-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <section class="checkout-card">
                 <h3>1. Contact details</h3>
+                <p class="signed-in-as" id="signed-in-as" hidden></p>
                 <div class="field-row">
                     <label class="field">
                         <span>Full name *</span>
@@ -140,7 +151,7 @@
                 </div>
                 <label class="remember-row">
                     <input type="checkbox" id="remember-details" checked>
-                    <span>Save my contact and address on this device for next time (see <a href="account.html">My account</a>)</span>
+                    <span>Save my contact and address to my account for next time (see <a href="account.html">My account</a>)</span>
                 </label>
             </section>
 
@@ -286,6 +297,7 @@
 
 <script src="script.js"></script>
 <script src="products.js"></script>
+<script src="auth.js"></script>
 <script src="checkout.js"></script>
 </body>
 </html>

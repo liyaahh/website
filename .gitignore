@@ -3,3 +3,6 @@
 # _unused     = images the site doesn't use
 _originals/
 _unused/
+
+# local notes (the tester account password)
+TESTER-ACCOUNT.md

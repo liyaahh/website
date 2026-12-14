@@ -80,9 +80,11 @@ function renderSummary() {
     if (orderPlaced) return; // keep the thank-you note showing
     const lines = cartLines();
     const isEmpty = lines.length === 0;
-    layout.hidden = isEmpty;
+    const needsLogin = !isEmpty && !Auth.current();
+    layout.hidden = isEmpty || needsLogin;
     emptyBox.hidden = !isEmpty;
-    if (isEmpty) return;
+    document.getElementById('checkout-login').hidden = !needsLogin;
+    if (isEmpty || needsLogin) return;
 
     const list = document.getElementById('summary-items');
     list.innerHTML = '';
@@ -282,6 +284,8 @@ let orderNumber = null;
 form.addEventListener('submit', async function(e) {
     e.preventDefault();
     if (cart.length === 0 || cartProblem()) return;
+    const user = Auth.current();
+    if (!user) { renderSummary(); return; } // logged out in another tab
 
     const inputs = Array.from(form.querySelectorAll('input[name], textarea[name]')).filter(function(i) { return CHECKS[i.name]; });
     const results = inputs.map(checkField);
@@ -302,6 +306,8 @@ form.addEventListener('submit', async function(e) {
 
     const order = {
         number: orderNumber || (orderNumber = makeOrderNumber()),
+        account: user.email,               // which account placed it
+        wantsUpdates: user.updates,        // the shopper asked for order updates (My account page)
         website: form.elements.website.value, // hidden spam trap, real shoppers leave it empty
         placedAt: new Date().toISOString(),
         customer: { name: data.name.trim(), phone: data.phone.trim(), email: (data.email || '').trim() },
@@ -348,12 +354,9 @@ form.addEventListener('submit', async function(e) {
     orders.push(order);
     localStorage.setItem('plushies-orders', JSON.stringify(orders));
 
-    // remember contact + address for next time (or forget them if the box was unticked)
-    if (document.getElementById('remember-details').checked) {
-        localStorage.setItem('plushies-details', JSON.stringify(Object.assign({}, order.customer, order.address)));
-    } else {
-        localStorage.removeItem('plushies-details');
-    }
+    // remember contact + address on the account for next time (or forget them if the box was unticked)
+    Auth.update({ details: document.getElementById('remember-details').checked
+        ? Object.assign({}, order.customer, order.address) : null });
 
     // empty the cart; a used promo code is cleared too
     if (order.promo) localStorage.removeItem('plushies-promo');
@@ -382,17 +385,33 @@ form.addEventListener('submit', async function(e) {
     showOverlay('order-overlay');
 });
 
-/* ---------- Saved details: fill the form in for returning shoppers ---------- */
+/* ---------- Fill the form in from the account ---------- */
 const DETAIL_FIELDS = ['name', 'phone', 'email', 'street', 'barangay', 'city', 'province', 'zip'];
-(function() {
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('plushies-details')); } catch (err) { saved = null; }
-    if (!saved) return;
+function fillFromAccount() {
+    const user = Auth.current();
+    if (!user) return;
+    // saved details first, then the account's own name and email
+    const saved = Object.assign({ name: user.name, email: user.email }, user.details || {});
     DETAIL_FIELDS.forEach(function(name) {
         const input = form.elements[name];
         if (input && !input.value && saved[name]) input.value = saved[name];
     });
-})();
+    const note = document.getElementById('signed-in-as');
+    note.hidden = false;
+    note.textContent = '';
+    note.appendChild(document.createTextNode('Ordering as '));
+    const b = document.createElement('strong');
+    b.textContent = user.email;
+    note.appendChild(b);
+    note.appendChild(document.createTextNode(' · '));
+    const other = document.createElement('a');
+    other.href = 'account.html?next=checkout.html';
+    other.textContent = 'Not you?';
+    other.addEventListener('click', function() { Auth.logOut(); });
+    note.appendChild(other);
+}
+fillFromAccount();
+document.addEventListener('authchange', function() { fillFromAccount(); renderSummary(); });
 
 /* ---------- Start ---------- */
 renderSummary();

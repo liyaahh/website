@@ -3605,3 +3605,250 @@ a.product-name:hover,
         height: 48px;
     }
 }
+
+/* ---------- Accounts ---------- */
+/* header button shows the shopper's photo (or first letter) once logged in */
+.account-btn.signed-in {
+    padding: 2px;
+    border-color: rgb(240, 175, 200);
+    overflow: hidden;
+}
+
+.header-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-letter {
+    background: linear-gradient(135deg, rgb(255, 214, 230), rgb(250, 190, 215));
+    color: rgb(160, 90, 125);
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* log in / sign up card */
+.auth-card {
+    max-width: 440px;
+    margin: 0 auto 30px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    margin-bottom: 18px;
+    background: rgb(255, 255, 255);
+    border: 2px solid rgb(240, 200, 215);
+    border-radius: 999px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 9px 0;
+    background: none;
+    border: none;
+    border-radius: 999px;
+    font-family: "Silkscreen", sans-serif;
+    font-size: 14px;
+    color: rgb(177, 134, 150);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.auth-tab.active {
+    background: rgb(250, 210, 226);
+    color: rgb(120, 70, 95);
+}
+
+.auth-tab:not(.active):hover {
+    background: rgb(255, 238, 245);
+}
+
+.info-card .auth-reason {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    background: rgb(255, 255, 255);
+    border: 2px dashed rgb(240, 190, 210);
+    border-radius: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-form .auth-submit {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 0;
+    font-weight: bold;
+}
+
+.auth-form .auth-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.info-card .auth-switch,
+.info-card .auth-note {
+    margin: 14px 0 0;
+    font-size: 13px;
+    text-align: center;
+    color: rgb(130, 100, 115);
+}
+
+.auth-switch .account-link-btn {
+    padding: 0;
+}
+
+.field > span em {
+    font-weight: normal;
+    color: rgb(150, 120, 135);
+}
+
+/* profile card */
+.profile-card {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.profile-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+#profile-avatar {
+    position: relative;
+}
+
+.profile-avatar-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128px;
+    height: 128px;
+    margin: 0;
+    border-radius: 50%;
+    border: 3px solid rgb(240, 175, 200);
+    box-shadow: 0 0 15px rgba(232, 176, 197, 0.5);
+    object-fit: cover;
+    background: #fff;
+}
+
+.profile-avatar-img.avatar-letter {
+    font-size: 52px;
+}
+
+.tester-badge {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 10px;
+    background: rgb(255, 245, 200);
+    border: 2px solid rgb(235, 205, 120);
+    border-radius: 999px;
+    font-family: "Silkscreen", sans-serif;
+    font-size: 11px;
+    color: rgb(150, 115, 40);
+}
+
+.photo-btn {
+    display: inline-block;
+    font-size: 13px;
+    padding: 7px 14px;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.name-row {
+    display: flex;
+    gap: 10px;
+}
+
+.name-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.name-row .icon-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+    background-color: rgb(255, 255, 255);
+}
+
+.profile-facts {
+    margin-top: 4px;
+}
+
+.profile-info .remember-row {
+    margin-bottom: 16px;
+}
+
+.logout-btn {
+    font-weight: bold;
+}
+
+/* checkout: log in first */
+.checkout-login-btns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.checkout-login-btns .checkout-btn {
+    min-width: 130px;
+    text-align: center;
+    margin: 0;
+}
+
+.signed-in-as {
+    margin: -4px 0 14px;
+    font-family: 'Courier New';
+    font-size: 13px;
+    color: rgb(120, 95, 110);
+    overflow-wrap: anywhere;
+}
+
+.signed-in-as a {
+    color: rgb(185, 120, 150);
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .profile-avatar-img {
+        width: 104px;
+        height: 104px;
+    }
+
+    .account-btn.signed-in {
+        padding: 2px;
+    }
+}
+
+.checkout-login p {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+}
