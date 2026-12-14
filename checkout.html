@@ -150,8 +150,24 @@
             <h3>Order summary</h3>
             <div id="summary-items" class="summary-items"></div>
             <button type="button" class="summary-edit" onclick="openCart()">✎ Edit cart</button>
+            <!-- promo code (codes are set in products.js) -->
+            <div class="promo-box">
+                <div id="promo-entry" class="promo-entry">
+                    <label for="promo-input" class="promo-label">Promo code</label>
+                    <div class="promo-row">
+                        <input type="text" id="promo-input" placeholder="e.g. LAUNCH10" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                        <button type="button" id="promo-apply" class="icon-btn promo-apply">Apply</button>
+                    </div>
+                </div>
+                <div id="promo-applied" class="promo-applied" hidden>
+                    <span class="promo-tag">🏷 <strong id="promo-code"></strong> <small id="promo-label"></small></span>
+                    <button type="button" id="promo-remove" class="promo-remove" aria-label="Remove promo code">✕ Remove</button>
+                </div>
+                <p id="promo-message" class="promo-message" role="status" aria-live="polite"></p>
+            </div>
             <div class="summary-line"><span>Subtotal</span><span id="summary-subtotal"></span></div>
             <div class="summary-line"><span id="summary-shipping-label">Shipping</span><span id="summary-shipping"></span></div>
+            <div class="summary-line summary-discount" id="summary-discount-line" hidden><span id="summary-discount-label">Discount</span><span id="summary-discount"></span></div>
             <div class="summary-line summary-total"><span>Total</span><span id="summary-total"></span></div>
             <button type="submit" form="checkout-form" id="place-order" class="icon-btn modal-add-btn place-order-btn">Place Order ♡</button>
             <p id="summary-warning" class="summary-warning" hidden></p>

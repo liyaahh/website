@@ -21,13 +21,20 @@ const SHOP_NAME = 'Plushies Paradise';
 // Must match SHIPPING_OPTIONS in products.js: used to double-check the shipping fee on each order.
 const SHIPPING_FEES = { standard: 120, express: 250 };
 
+// Must match PROMO_CODES in products.js: used to double-check discounts on each order.
+const PROMO_CODES = [
+  { code: 'LAUNCH10', type: 'percent',  value: 10,  maxDiscount: 500, expires: '2027-01-31' },
+  { code: 'HELLO100', type: 'amount',   value: 100, minSubtotal: 1000 },
+  { code: 'FREESHIP', type: 'freeship',             minSubtotal: 1500 }
+];
+
 const SHEET_NAME = 'Orders';
 
 /* ---------- Nothing below needs changing ---------- */
 
 const HEADERS = [
   'Order #', 'Placed at', 'Status', 'Name', 'Mobile', 'Email', 'Address',
-  'Delivery', 'Payment', 'Items', 'Subtotal', 'Shipping', 'Total', 'Notes', 'Check'
+  'Delivery', 'Payment', 'Items', 'Subtotal', 'Shipping', 'Promo', 'Discount', 'Total', 'Notes', 'Check'
 ];
 
 // The website sends orders here
@@ -61,6 +68,8 @@ function doPost(e) {
         formatItems(order.items),
         order.subtotal,
         order.shipping.fee,
+        order.promo ? order.promo.code : '',
+        order.discount,
         order.total,
         order.notes || '',
         check
@@ -101,6 +110,7 @@ function validate(o) {
   if (badItem) return 'Bad item';
   if (!o.shipping || !(o.shipping.id in SHIPPING_FEES)) return 'Bad delivery method';
   if (!o.payment || typeof o.payment.name !== 'string') return 'Bad payment method';
+  if (o.promo && (typeof o.promo.code !== 'string' || o.promo.code.length > 30)) return 'Bad promo code';
   const tooLong = JSON.stringify(o).length > 20000;
   return tooLong ? 'Order too large' : '';
 }
@@ -115,14 +125,45 @@ function checkTotals(o) {
   const subtotal = o.items.reduce(function(sum, i) { return sum + i.price * i.qty; }, 0);
   const fee = SHIPPING_FEES[o.shipping.id];
   const issues = [];
+  let discount = 0;
+  if (o.promo) {
+    const promo = promoValue(o.promo.code, subtotal, fee);
+    if (promo.problem) issues.push('promo ' + o.promo.code + ' ' + promo.problem);
+    discount = promo.discount;
+    o.promo.code = String(o.promo.code).toUpperCase();
+  }
+  const sentDiscount = typeof o.discount === 'number' ? o.discount : 0;
   if (Math.abs(subtotal - o.subtotal) > 0.01) issues.push('subtotal should be ' + subtotal);
   if (Math.abs(fee - o.shipping.fee) > 0.01) issues.push('shipping should be ' + fee);
-  if (Math.abs(subtotal + fee - o.total) > 0.01) issues.push('total should be ' + (subtotal + fee));
+  if (Math.abs(discount - sentDiscount) > 0.01) issues.push('discount should be ' + discount);
+  if (Math.abs(subtotal - discount + fee - o.total) > 0.01) issues.push('total should be ' + (subtotal - discount + fee));
   // use the recalculated numbers in the sheet and emails
   o.subtotal = subtotal;
   o.shipping.fee = fee;
-  o.total = subtotal + fee;
+  o.discount = discount;
+  o.total = subtotal - discount + fee;
   return issues.length ? '⚠ ' + issues.join('; ') : 'OK';
+}
+
+// Same rules as checkPromo() in products.js. Returns { discount, problem }.
+function promoValue(code, subtotal, fee) {
+  const typed = String(code || '').trim().toUpperCase();
+  const promo = PROMO_CODES.filter(function(p) { return p.code.toUpperCase() === typed; })[0];
+  if (!promo) return { discount: 0, problem: 'is not a code in Code.gs' };
+  const today = Utilities.formatDate(new Date(), 'Asia/Manila', 'yyyy-MM-dd');
+  if (promo.starts && today < promo.starts) return { discount: 0, problem: 'has not started' };
+  if (promo.expires && today > promo.expires) return { discount: 0, problem: 'has expired' };
+  if (promo.minSubtotal && subtotal < promo.minSubtotal) return { discount: 0, problem: 'needs ' + peso(promo.minSubtotal) + ' of plushies' };
+  let discount = 0;
+  if (promo.type === 'percent') {
+    discount = Math.round(subtotal * promo.value / 100);
+    if (promo.maxDiscount) discount = Math.min(discount, promo.maxDiscount);
+  } else if (promo.type === 'amount') {
+    discount = Math.min(promo.value, subtotal);
+  } else if (promo.type === 'freeship') {
+    discount = fee;
+  }
+  return { discount: discount, problem: '' };
 }
 
 /* ---------- Sheet ---------- */
@@ -171,9 +212,10 @@ function orderSummaryText(number, o) {
     '',
     'Subtotal: ' + peso(o.subtotal),
     'Shipping (' + o.shipping.name + '): ' + peso(o.shipping.fee),
+    o.discount ? 'Promo (' + o.promo.code + '): -' + peso(o.discount) : null,
     'Total: ' + peso(o.total),
     'Payment: ' + o.payment.name
-  ].join('\n');
+  ].filter(function(line) { return line !== null; }).join('\n');
 }
 
 function sendShopEmail(number, o, check) {

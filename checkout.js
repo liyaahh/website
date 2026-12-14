@@ -103,7 +103,8 @@ function renderSummary() {
     document.getElementById('summary-subtotal').textContent = money(subtotal);
     document.getElementById('summary-shipping-label').textContent = 'Shipping (' + shipping.name + ')';
     document.getElementById('summary-shipping').textContent = shipping.fee === 0 ? 'Free' : money(shipping.fee);
-    document.getElementById('summary-total').textContent = money(subtotal + shipping.fee);
+    const promo = renderPromo(subtotal, shipping.fee);
+    document.getElementById('summary-total').textContent = money(subtotal - promo.discount + shipping.fee);
 
     const problem = cartProblem();
     const blocked = !!problem;
@@ -112,6 +113,78 @@ function renderSummary() {
     warning.textContent = blocked ? problem + ' (✎ Edit cart above).' : '';
     document.getElementById('place-order').disabled = blocked;
 }
+
+/* ---------- Promo code ---------- */
+// the applied code is remembered, so it survives a page reload or a trip back to the shop
+let promoCode = localStorage.getItem('plushies-promo') || '';
+
+// Shows the promo box and the discount line; returns what the code is worth right now.
+// A code that stops qualifying (e.g. a plushie is removed) stays applied but gives no discount until it does again.
+function renderPromo(subtotal, shippingFee) {
+    const entry = document.getElementById('promo-entry');
+    const applied = document.getElementById('promo-applied');
+    const line = document.getElementById('summary-discount-line');
+    const message = document.getElementById('promo-message');
+    if (!promoCode) {
+        entry.hidden = false;
+        applied.hidden = true;
+        line.hidden = true;
+        return { ok: false, discount: 0 };
+    }
+    const result = checkPromo(promoCode, subtotal, shippingFee);
+    entry.hidden = true;
+    applied.hidden = false;
+    document.getElementById('promo-code').textContent = result.promo ? result.promo.code : promoCode;
+    document.getElementById('promo-label').textContent = result.promo && result.promo.label ? result.promo.label : '';
+    message.textContent = result.ok ? (result.discount > 0 ? 'You save ' + money(result.discount) + ' ♡' : '') : result.message;
+    message.classList.toggle('promo-problem', !result.ok);
+    line.hidden = !result.ok || result.discount <= 0;
+    document.getElementById('summary-discount-label').textContent = 'Promo (' + (result.promo ? result.promo.code : '') + ')';
+    document.getElementById('summary-discount').textContent = '−' + money(result.discount);
+    return result.ok ? result : { ok: false, discount: 0 };
+}
+
+function applyPromo() {
+    const input = document.getElementById('promo-input');
+    const typed = input.value.trim();
+    const message = document.getElementById('promo-message');
+    if (!typed) {
+        message.textContent = 'Type a promo code first ♡';
+        message.classList.add('promo-problem');
+        input.focus();
+        return;
+    }
+    const result = checkPromo(typed, cartSubtotal(), selectedOption('shipping', SHIPPING_OPTIONS).fee);
+    // unknown or expired codes are not applied; codes that just need a bigger order are, with a hint
+    if (!result.ok && result.reason !== 'minimum') {
+        message.textContent = result.message;
+        message.classList.add('promo-problem');
+        input.select();
+        return;
+    }
+    promoCode = result.promo.code;
+    localStorage.setItem('plushies-promo', promoCode);
+    input.value = '';
+    renderSummary();
+    showToast(result.ok ? 'Promo code applied ♡' : 'Promo code saved: ' + result.message);
+}
+
+function removePromo() {
+    promoCode = '';
+    localStorage.removeItem('plushies-promo');
+    const message = document.getElementById('promo-message');
+    message.textContent = '';
+    message.classList.remove('promo-problem');
+    renderSummary();
+    document.getElementById('promo-input').focus();
+}
+
+document.getElementById('promo-apply').addEventListener('click', applyPromo);
+document.getElementById('promo-remove').addEventListener('click', removePromo);
+document.getElementById('promo-input').addEventListener('keydown', function(e) {
+    // Enter applies the code instead of submitting the whole order form
+    if (e.key === 'Enter') { e.preventDefault(); applyPromo(); }
+});
 
 // keep the summary in step if the cart is changed from the cart pop-up on this page
 document.addEventListener('cartchange', renderSummary);
@@ -199,6 +272,7 @@ form.addEventListener('submit', async function(e) {
     const shipping = selectedOption('shipping', SHIPPING_OPTIONS);
     const payment = selectedOption('payment', PAYMENT_METHODS);
     const subtotal = cartSubtotal();
+    const promo = promoCode ? checkPromo(promoCode, subtotal, shipping.fee) : { ok: false, discount: 0 };
 
     const order = {
         number: orderNumber || (orderNumber = makeOrderNumber()),
@@ -216,7 +290,9 @@ form.addEventListener('submit', async function(e) {
             return { name: line.item.name, img: line.item.img, qty: line.item.qty, price: line.price, total: line.total };
         }),
         subtotal: subtotal,
-        total: subtotal + shipping.fee
+        promo: promo.ok ? { code: promo.promo.code, discount: promo.discount } : null,
+        discount: promo.ok ? promo.discount : 0,
+        total: subtotal - (promo.ok ? promo.discount : 0) + shipping.fee
     };
 
     const placeBtn = document.getElementById('place-order');
@@ -246,7 +322,9 @@ form.addEventListener('submit', async function(e) {
     orders.push(order);
     localStorage.setItem('plushies-orders', JSON.stringify(orders));
 
-    // empty the cart
+    // empty the cart; a used promo code is cleared too
+    if (order.promo) localStorage.removeItem('plushies-promo');
+    promoCode = '';
     cart = [];
     saveState();
     updateHeaderButtons(true, false);

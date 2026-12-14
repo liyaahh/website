@@ -80,6 +80,16 @@ If the website says "Couldn't place your order", see **Troubleshooting** below.
 - **Always compare the item prices with your price list before accepting payment.** Prices come from the shopper's browser, so someone could change them. This also matters for Cash on Delivery: confirm the total with the shopper first.
 - For GCash, Maya and bank transfer, message the shopper your payment details and wait until the money arrives before shipping.
 - To reply to a shopper, just reply to the new-order email. It goes to the email address they gave.
+- The **Promo** and **Discount** columns show any promo code used. A **⚠** in **Check** that mentions a promo means the code wasn't valid for that order (for example it had expired), and the sheet shows the total without the discount.
+
+## Promo codes
+
+Promo codes live in two places, and **both must match**:
+
+1. `PROMO_CODES` in `products.js` (what the website accepts)
+2. `PROMO_CODES` in `Code.gs` (what your sheet double-checks)
+
+After changing `Code.gs`, update the deployment as described below. Each shopper can use a code as many times as they like: the website can't track who has used one, so for one-per-customer deals, check the sheet before confirming an order.
 
 ## Changing the receiver later
 

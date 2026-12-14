@@ -104,6 +104,57 @@ const PAYMENT_METHODS = [
    While it's null, orders are only saved in the shopper's own browser and the confirmation says "Test mode". */
 const ORDER_ENDPOINT = null;
 
+/* ---------- Promo codes (change these to suit your shop) ----------
+   Shoppers type a code at checkout. Each code needs:
+     code         what shoppers type (capitals or not doesn't matter)
+     type         'percent' = % off the plushies, 'amount' = pesos off the plushies,
+                  'freeship' = free delivery
+     value        the % or pesos off (not needed for 'freeship')
+   Optional:
+     label        short description shown to the shopper
+     minSubtotal  plushies must add up to at least this many pesos
+     maxDiscount  biggest discount a 'percent' code can give, in pesos
+     starts       first day it works, 'YYYY-MM-DD' (Philippine time)
+     expires      last day it works, 'YYYY-MM-DD' (Philippine time)
+   To stop a code, delete its line. IMPORTANT: copy any changes into PROMO_CODES in
+   order-receiver/Code.gs too, so your Google Sheet double-checks discounts correctly. */
+const PROMO_CODES = [
+    { code: 'LAUNCH10', type: 'percent',  value: 10,  label: '10% off for our launch', maxDiscount: 500, expires: '2027-01-31' },
+    { code: 'HELLO100', type: 'amount',   value: 100, label: '₱100 off orders of ₱1,000+', minSubtotal: 1000 },
+    { code: 'FREESHIP', type: 'freeship',             label: 'Free delivery on orders of ₱1,500+', minSubtotal: 1500 }
+];
+
+// today's date in the Philippines as 'YYYY-MM-DD', so codes start and end at Manila midnight
+function shopToday() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+// Works out what a code is worth for this order.
+// Returns { ok, promo, discount, message, reason }: when it doesn't work (yet), reason is
+// 'unknown', 'not-started', 'expired' or 'minimum' (order too small) and message explains it.
+function checkPromo(code, subtotal, shippingFee) {
+    const typed = String(code || '').trim().toUpperCase();
+    const promo = PROMO_CODES.find(function(p) { return p.code.toUpperCase() === typed; });
+    if (!promo) return { ok: false, reason: 'unknown', discount: 0, message: 'That code doesn\u2019t exist. Check the spelling ♡' };
+    const today = shopToday();
+    if (promo.starts && today < promo.starts) return { ok: false, reason: 'not-started', promo: promo, discount: 0, message: promo.code + ' isn\u2019t active yet.' };
+    if (promo.expires && today > promo.expires) return { ok: false, reason: 'expired', promo: promo, discount: 0, message: promo.code + ' has expired.' };
+    if (promo.minSubtotal && subtotal < promo.minSubtotal) {
+        return { ok: false, reason: 'minimum', promo: promo, discount: 0,
+                 message: 'Add ' + money(promo.minSubtotal - subtotal) + ' more to use ' + promo.code + '.' };
+    }
+    let discount = 0;
+    if (promo.type === 'percent') {
+        discount = Math.round(subtotal * promo.value / 100);
+        if (promo.maxDiscount) discount = Math.min(discount, promo.maxDiscount);
+    } else if (promo.type === 'amount') {
+        discount = Math.min(promo.value, subtotal);
+    } else if (promo.type === 'freeship') {
+        discount = shippingFee;
+    }
+    return { ok: true, promo: promo, discount: discount, message: '' };
+}
+
 /* ---------- Product pages: links, lookup and stock ---------- */
 // "Bad Badtz-Maru" -> "bad-badtz-maru"
 function slugify(name) {

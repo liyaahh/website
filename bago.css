@@ -2936,3 +2936,129 @@ a.product-name:hover,
         background-image: url('image/bg-mobile.webp');
     }
 }
+
+/* ---------- Promo code (checkout) ---------- */
+.promo-box {
+    padding: 10px 0 12px;
+    border-top: 2px dashed rgb(240, 200, 215);
+    font-family: 'Courier New';
+}
+
+.promo-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(177, 134, 150);
+}
+
+.promo-row {
+    display: flex;
+    gap: 8px;
+}
+
+.promo-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 2px solid rgb(240, 200, 215);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    font-family: 'Courier New';
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgb(66, 52, 63);
+}
+
+.promo-row input::placeholder {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: normal;
+}
+
+.promo-row input:focus {
+    outline: none;
+    border-color: rgb(232, 160, 190);
+    box-shadow: 0 0 8px rgba(232, 176, 197, 0.6);
+}
+
+.promo-apply {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.promo-applied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 2px dashed rgb(232, 160, 190);
+    border-radius: 12px;
+    background: rgba(255, 230, 240, 0.8);
+}
+
+.promo-applied[hidden],
+.promo-entry[hidden] {
+    display: none;
+}
+
+.promo-tag {
+    font-size: 14px;
+    color: rgb(66, 52, 63);
+    overflow-wrap: anywhere;
+}
+
+.promo-tag strong {
+    letter-spacing: 1px;
+    color: rgb(185, 120, 150);
+}
+
+.promo-tag small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: rgb(140, 110, 125);
+}
+
+.promo-remove {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    font-family: 'Courier New';
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(177, 134, 150);
+    cursor: pointer;
+}
+
+.promo-remove:hover {
+    color: rgb(205, 95, 135);
+}
+
+.promo-message {
+    margin: 6px 0 0;
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(120, 160, 120);
+}
+
+.promo-message:empty {
+    display: none;
+}
+
+.promo-message.promo-problem {
+    color: rgb(205, 95, 135);
+}
+
+.summary-discount span:last-child {
+    color: rgb(185, 100, 140);
+    font-weight: bold;
+}
+
+.summary-discount[hidden] {
+    display: none;
+}
