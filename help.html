@@ -32,6 +32,19 @@
             </button>
         </form>
 
+        <!-- left side: categories menu (filled in by script.js from products.js) + My account -->
+        <div class="header-left">
+            <div class="cat-menu-wrap">
+                <button class="icon-btn cat-menu-btn" id="cat-menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cat-menu">
+                    <span aria-hidden="true">☰</span><span class="cat-menu-label">Categories</span>
+                </button>
+                <div class="sort-menu cat-menu" id="cat-menu" role="menu" aria-label="Categories"></div>
+            </div>
+            <a class="icon-btn account-btn" id="account-btn" href="account.html" aria-label="My account" title="My account">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </a>
+        </div>
+
         <div class="header-buttons">
             <button class="icon-btn" id="wishlist-btn" aria-label="View favorites"><span class="heart-icon">♡</span><span class="count-badge hidden" id="wishlist-count">0</span></button>
             <button class="icon-btn" id="cart-btn">🛒 View Cart<span class="count-badge hidden" id="cart-count">0</span></button>

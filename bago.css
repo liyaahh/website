@@ -2439,6 +2439,89 @@ a.product-name:hover,
     }
 }
 
+/* ---------- Header, left side: ☰ Categories + My account ----------
+   Mirrors the ♡ + View Cart buttons on the right: same height, same distance from the edge. */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 60;
+}
+
+.cat-menu-wrap {
+    position: relative;
+}
+
+.cat-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* same height as the ♡ and View Cart buttons on the right */
+.header-left .icon-btn {
+    height: 44px;
+    box-sizing: border-box;
+}
+
+/* round like the ♡ button, same size */
+.account-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    padding: 0;
+    text-decoration: none;
+}
+
+.account-btn svg {
+    display: block;
+}
+
+.account-btn.active {
+    color: rgb(217, 153, 182);
+    border-color: rgb(255, 150, 190);
+    background-color: rgb(255, 230, 240);
+}
+
+/* the dropdown reuses the Sort menu's look */
+.cat-menu {
+    min-width: 230px;
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    z-index: 70;
+}
+
+.cat-menu a.sort-option {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+.cat-menu .cat-count {
+    color: rgb(170, 150, 160);
+    font-weight: normal;
+}
+
+.cat-menu .cat-soon {
+    font-size: 12px;
+    font-style: italic;
+    color: rgb(190, 170, 180);
+    font-weight: normal;
+}
+
+.cat-menu .cat-all {
+    border-bottom: 2px dashed rgb(240, 200, 215);
+    border-radius: 14px 14px 0 0;
+    margin-bottom: 4px;
+}
+
 /* =====================================================================
    Phones and tablets
    Wide screens (over 1340px) keep the original desktop layout exactly.
@@ -2521,6 +2604,29 @@ a.product-name:hover,
     }
 
     .header-buttons {
+        position: static;
+        transform: none;
+    }
+
+    .search-row {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+        row-gap: 12px;
+        width: 100%;
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+    }
+
+    .search-row .search-bar {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        max-width: none;
+    }
+
+    .header-left {
         position: static;
         transform: none;
     }
@@ -3260,5 +3366,242 @@ a.product-name:hover,
 @media (prefers-reduced-motion: reduce) {
     .free-bar-fill {
         transition: none;
+    }
+}
+
+/* phones: ☰ without the word, so all four header buttons fit on one row */
+@media (max-width: 600px) {
+    .cat-menu-label {
+        display: none;
+    }
+
+    .header-left,
+    .header-buttons {
+        gap: 10px;
+    }
+
+    .cat-menu {
+        min-width: 210px;
+    }
+}
+
+/* checkout: "Save my details" box */
+.remember-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 4px;
+    font-family: 'Courier New';
+    font-size: 13px;
+    color: rgb(110, 90, 100);
+    cursor: pointer;
+}
+
+.remember-row input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: rgb(232, 160, 190);
+    border: none;
+}
+
+.remember-row a {
+    color: rgb(185, 120, 150);
+}
+
+/* ---------- My account page ---------- */
+.account-note {
+    text-align: center;
+}
+
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.order-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-family: 'Courier New';
+}
+
+.order-id strong {
+    display: block;
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: rgb(185, 120, 150);
+}
+
+.order-id small {
+    font-size: 13px;
+    color: rgb(140, 110, 125);
+}
+
+.order-status {
+    flex-shrink: 0;
+    padding: 4px 12px;
+    border: 2px solid rgb(180, 220, 190);
+    border-radius: 999px;
+    background: rgb(232, 248, 236);
+    font-family: 'Courier New';
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(80, 140, 95);
+}
+
+.order-items {
+    list-style: none;
+    margin: 0 0 6px;
+    padding: 0;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    font-family: 'Courier New';
+}
+
+.order-item img {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.order-item-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.order-item-name {
+    font-weight: bold;
+    color: rgb(66, 52, 63);
+}
+
+.order-item-info small {
+    color: rgb(140, 110, 125);
+}
+
+.order-item-total {
+    font-weight: bold;
+    color: rgb(66, 52, 63);
+}
+
+.order-card .product-link {
+    text-decoration: none;
+}
+
+.info-card .order-meta {
+    margin: 10px 0 14px;
+    font-size: 13px;
+    color: rgb(120, 95, 110);
+}
+
+.order-again {
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+.account-link-btn {
+    align-self: center;
+    background: none;
+    border: none;
+    font-family: 'Courier New';
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(177, 134, 150);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.account-link-btn:hover {
+    color: rgb(205, 95, 135);
+}
+
+.account-shop-btn {
+    display: inline-block;
+    margin-top: 6px;
+    text-decoration: none;
+}
+
+.order-list .empty-state {
+    margin: 0 0 10px;
+}
+
+.details-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 18px;
+    margin: 0 0 14px;
+    font-family: 'Courier New';
+    font-size: 15px;
+}
+
+.details-list dt {
+    font-family: "Silkscreen", sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: rgb(177, 134, 150);
+    padding-top: 2px;
+}
+
+.details-list dd {
+    margin: 0;
+    color: rgb(66, 52, 63);
+    overflow-wrap: anywhere;
+}
+
+.info-card .details-hint {
+    font-size: 13px;
+    color: rgb(140, 110, 125);
+}
+
+.fav-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.fav-preview img {
+    width: 64px;
+    height: 64px;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.fav-more {
+    font-family: 'Courier New';
+    font-weight: bold;
+    color: rgb(177, 134, 150);
+}
+
+@media (max-width: 600px) {
+    .details-list {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .details-list dd {
+        margin-bottom: 8px;
+    }
+
+    .order-item img {
+        width: 48px;
+        height: 48px;
     }
 }

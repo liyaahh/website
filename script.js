@@ -811,3 +811,62 @@ window.addEventListener('DOMContentLoaded', function() {
         window.addEventListener(type, function() { userScrolled = true; }, { once: true, passive: true });
     });
 })();
+
+/* ---------- ☰ Categories menu (header, every page) ----------
+   Built from CATEGORIES in products.js, so new categories and plushies show up by themselves. */
+window.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('cat-menu-btn');
+    const menu = document.getElementById('cat-menu');
+    if (!btn || !menu || typeof CATEGORIES === 'undefined') return;
+
+    const here = new URLSearchParams(location.search).get('animal');
+    const onCategoryPage = /category\.html$/.test(location.pathname);
+
+    function option(href, text, extra, extraClass, active) {
+        const a = document.createElement('a');
+        a.className = 'sort-option' + (active ? ' active' : '');
+        a.href = href;
+        a.setAttribute('role', 'menuitem');
+        const name = document.createElement('span');
+        name.textContent = text;
+        a.appendChild(name);
+        if (extra) {
+            const side = document.createElement('span');
+            side.className = extraClass;
+            side.textContent = extra;
+            a.appendChild(side);
+        }
+        return a;
+    }
+
+    let total = 0;
+    Object.keys(CATEGORIES).forEach(function(slug) { total += CATEGORIES[slug].products.length; });
+    const all = option('index.html#products-title', 'All products', String(total), 'cat-count', false);
+    all.classList.add('cat-all');
+    menu.appendChild(all);
+
+    Object.keys(CATEGORIES).forEach(function(slug) {
+        const cat = CATEGORIES[slug];
+        const count = cat.products.length;
+        menu.appendChild(option('category.html?animal=' + slug, cat.name,
+            count ? String(count) : 'coming soon', count ? 'cat-count' : 'cat-soon',
+            onCategoryPage && slug === here));
+    });
+
+    function toggle(open) {
+        const isOpen = typeof open === 'boolean' ? open : !menu.classList.contains('open');
+        menu.classList.toggle('open', isOpen);
+        btn.setAttribute('aria-expanded', isOpen);
+    }
+    btn.addEventListener('click', function(e) { e.stopPropagation(); toggle(); });
+    document.addEventListener('click', function(e) { if (!menu.contains(e.target)) toggle(false); });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && menu.classList.contains('open')) { toggle(false); btn.focus(); }
+    });
+
+    // highlight the account button on the account page
+    if (/account\.html$/.test(location.pathname)) {
+        const acc = document.getElementById('account-btn');
+        if (acc) acc.classList.add('active');
+    }
+});

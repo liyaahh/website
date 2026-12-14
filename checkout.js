@@ -348,6 +348,13 @@ form.addEventListener('submit', async function(e) {
     orders.push(order);
     localStorage.setItem('plushies-orders', JSON.stringify(orders));
 
+    // remember contact + address for next time (or forget them if the box was unticked)
+    if (document.getElementById('remember-details').checked) {
+        localStorage.setItem('plushies-details', JSON.stringify(Object.assign({}, order.customer, order.address)));
+    } else {
+        localStorage.removeItem('plushies-details');
+    }
+
     // empty the cart; a used promo code is cleared too
     if (order.promo) localStorage.removeItem('plushies-promo');
     promoCode = '';
@@ -374,6 +381,18 @@ form.addEventListener('submit', async function(e) {
     document.querySelector('.category-banner .explore-subtitle i').textContent = 'We\u2019ll be in touch soon!';
     showOverlay('order-overlay');
 });
+
+/* ---------- Saved details: fill the form in for returning shoppers ---------- */
+const DETAIL_FIELDS = ['name', 'phone', 'email', 'street', 'barangay', 'city', 'province', 'zip'];
+(function() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('plushies-details')); } catch (err) { saved = null; }
+    if (!saved) return;
+    DETAIL_FIELDS.forEach(function(name) {
+        const input = form.elements[name];
+        if (input && !input.value && saved[name]) input.value = saved[name];
+    });
+})();
 
 /* ---------- Start ---------- */
 renderSummary();

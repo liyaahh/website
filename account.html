@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bago.css">
+    <link rel="icon" type="image/png" href="image/web/favicon.png">
+    <title>My account | Plushies Paradise -`♡´-</title>
+    <meta name="description" content="Your Plushies Paradise orders, saved details and favorites.">
+    <meta name="robots" content="noindex">
+    <!-- link previews (Messenger, Facebook, etc.). After the site is online, change the image to its full link,
+             e.g. https://yourname.github.io/your-repo/image/hellokitty-transparent.webp -->
+    <meta property="og:site_name" content="Plushies Paradise">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="My account | Plushies Paradise">
+    <meta property="og:description" content="Your Plushies Paradise orders, saved details and favorites.">
+    <meta property="og:image" content="image/hellokitty-transparent.webp">
+    <meta name="theme-color" content="#fadfe9">
+</head>
+
+<body>
+    <hr id="dash">
+
+    <div class="search-row">
+        <form class="search-bar" action="search.html" method="get" role="search">
+            <input type="search" name="q" class="search-input" placeholder="Search plushies..." aria-label="Search plushies" autocomplete="off">
+            <button type="submit" class="search-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                Search
+            </button>
+        </form>
+
+        <!-- left side: categories menu (filled in by script.js from products.js) + My account -->
+        <div class="header-left">
+            <div class="cat-menu-wrap">
+                <button class="icon-btn cat-menu-btn" id="cat-menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cat-menu">
+                    <span aria-hidden="true">☰</span><span class="cat-menu-label">Categories</span>
+                </button>
+                <div class="sort-menu cat-menu" id="cat-menu" role="menu" aria-label="Categories"></div>
+            </div>
+            <a class="icon-btn account-btn" id="account-btn" href="account.html" aria-label="My account" title="My account">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </a>
+        </div>
+
+        <div class="header-buttons">
+            <button class="icon-btn" id="wishlist-btn" aria-label="View favorites"><span class="heart-icon">♡</span><span class="count-badge hidden" id="wishlist-count">0</span></button>
+            <button class="icon-btn" id="cart-btn">🛒 View Cart<span class="count-badge hidden" id="cart-count">0</span></button>
+        </div>
+    </div>
+
+    <div class="header-bar">
+        <a href="index.html" class="back-btn icon-btn">‹ Home</a>
+
+        <h1 id="title"><a href="index.html" class="title-link">Plushies Paradise</a></h1>
+
+        <div id="toast"></div>
+
+    </div>
+
+    <hr id="dash">
+
+    <section class="category-banner">
+        <h2>My account 𐙚</h2>
+        <p class="explore-subtitle"><i>Your orders, details and favorites</i></p>
+    </section>
+
+    <div class="info-page account-page">
+        <p class="info-intro account-note">♡ Everything here is saved <strong>on this device only</strong>, in this browser. It won't show on another phone or computer, and clearing your browser data removes it.</p>
+
+        <nav class="info-jump" aria-label="Account sections">
+            <a class="icon-btn" href="#orders">📦 My orders</a>
+            <a class="icon-btn" href="#details">🏠 Saved details</a>
+            <a class="icon-btn" href="#favorites">♡ Favorites</a>
+            <a class="icon-btn" href="#track">🚚 Where's my order?</a>
+        </nav>
+
+        <!-- filled in by account.js -->
+        <section class="info-section" id="orders">
+            <h3>My orders</h3>
+            <div id="order-list" class="order-list"></div>
+        </section>
+
+        <section class="info-section" id="details">
+            <h3>Saved details</h3>
+            <div class="info-card" id="details-card"></div>
+        </section>
+
+        <section class="info-section" id="favorites">
+            <h3>Favorites</h3>
+            <div class="info-card" id="favorites-card"></div>
+        </section>
+
+        <section class="info-section" id="track">
+            <h3>Where's my order?</h3>
+            <div class="info-card">
+                <p>We text you when your order is confirmed and again when it ships, with your courier tracking number. Still wondering? Message us with your order number:</p>
+                <ul>
+                    <li>Text or call <a data-shop-link="phone" href="#">our shop number</a></li>
+                    <li>Email <a data-shop-link="email" href="#">our shop email</a></li>
+                </ul>
+                <p>We usually reply <span data-shop="replyTime">within 24 hours</span>.</p>
+            </div>
+        </section>
+    </div>
+
+<div id="cart-overlay" class="modal-overlay" onclick="closeModal('cart-overlay')">
+    <div class="modal-box modal-box-small" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('cart-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2>Your Cart 🛒</h2>
+            <div id="cart-list" class="cart-list"></div>
+            <div id="cart-summary" class="cart-summary">
+                <div class="cart-totals">
+                    <p id="cart-total"></p>
+                    <p class="cart-subtotal">Subtotal: <strong id="cart-subtotal"></strong></p>
+                    <p id="cart-note" class="cart-note"></p>
+                </div>
+                <div class="cart-actions">
+                    <button class="icon-btn modal-add-btn" onclick="clearCart()">Clear Cart</button>
+                    <a href="checkout.html" id="checkout-btn" class="icon-btn modal-add-btn checkout-btn">Checkout ♡</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="confirm-overlay" class="modal-overlay confirm-overlay" onclick="closeModal('confirm-overlay')">
+    <div class="modal-box modal-box-confirm" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('confirm-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2 id="confirm-title"></h2>
+            <img id="confirm-img" class="confirm-img" alt="">
+            <p id="confirm-text"></p>
+            <div id="confirm-qty" class="qty-controls confirm-qty">
+                <button class="icon-btn qty-btn" onclick="stepConfirmQty(-1)" aria-label="Decrease quantity">−</button>
+                <input type="number" id="confirm-qty-input" class="qty-input" value="1" min="1" max="99" aria-label="Quantity">
+                <button class="icon-btn qty-btn" onclick="stepConfirmQty(1)" aria-label="Increase quantity">+</button>
+            </div>
+            <div class="confirm-actions">
+                <button class="icon-btn modal-add-btn" onclick="closeModal('confirm-overlay')">Cancel</button>
+                <button class="icon-btn modal-add-btn confirm-yes" id="confirm-yes" onclick="confirmAction()"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="favorites-overlay" class="modal-overlay" onclick="closeModal('favorites-overlay')">
+    <div class="modal-box modal-box-small" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeModal('favorites-overlay')">✕ </span>
+        <div class="modal-content">
+            <h2>Your Favorites ♥</h2>
+            <div id="favorites-grid" class="modal-grid"></div>
+        </div>
+    </div>
+</div>
+
+    <br>
+    <br>
+    <br>
+
+<footer class="site-footer">
+    <hr id="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <p class="footer-heading">Contact us</p>
+            <p><a href="tel:+639942004898" data-shop-link="phone">+639942004898</a></p>
+            <p><a href="mailto:plushiesparadise@gmail.com" data-shop-link="email">plushiesparadise@gmail.com</a></p>
+        </div>
+        <div class="footer-col">
+            <p class="footer-heading">Help</p>
+            <p><a href="help.html">FAQ</a></p>
+            <p><a href="help.html#shipping">Shipping &amp; delivery</a></p>
+            <p><a href="help.html#returns">Returns &amp; damaged items</a></p>
+        </div>
+        <div class="footer-col" id="footer-social" hidden>
+            <p class="footer-heading">Follow us</p>
+            <div id="footer-social-links"></div>
+        </div>
+    </div>
+    <p class="footer-legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+    <p class="footer-copy">© 2026 Plushies Paradise</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="products.js"></script>
+<script src="account.js"></script>
+</body>
+</html>
