@@ -1,5 +1,6 @@
 body{
-    background-image: url('image/desktop4k.png');
+    /* compressed copy of desktop4k.png (3 MB -> 83 KB); phones get a portrait crop, see the end of this file */
+    background-image: url('image/bg.webp');
     /* background-image: url('image/discord\ cutecore\ banner.jpg'); */
 
     background-size: cover;
@@ -2925,5 +2926,13 @@ a.product-name:hover,
 @media (prefers-reduced-motion: reduce) {
     .music-btn.playing {
         animation: none;
+    }
+}
+
+
+/* phones: smaller portrait-cropped background (27 KB) instead of the wide desktop one */
+@media (max-width: 600px) and (orientation: portrait) {
+    body {
+        background-image: url('image/bg-mobile.webp');
     }
 }

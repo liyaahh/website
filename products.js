@@ -15,25 +15,25 @@
      care       e.g. "Hand wash only" (otherwise DEFAULT_DETAILS below is used)
    Each product page's link is made from its name, e.g. product.html?id=hello-kitty */
 const SANRIO_PLUSHIES = [
-    { name: "My Melody", price: 899, img: "image/cute angelic my melody pfp♡✙ς.jpg", desc: "Born at the forest in Mariland, the hood her grandma made is the hallmark of My Melody. She is cheerful and her long ears are antennas for friendship.", tags: "bunny rabbit pink", size: "25 cm tall", stock: 12 },
-    { name: "Kuromi", price: 899, img: "image/kuromi, sanrio, cute, aesthetic.png", desc: "She may appear rowdy and free-spirited, but Kuromi is actually quite girly on the inside. Her favourite food is pickled onions.", tags: "bunny rabbit imp black", size: "25 cm tall", stock: 10 },
-    { name: "Cinnamoroll", price: 899, img: "image/download.jpg", desc: "A boy puppy born far away and high above the clouds, Cinnamoroll has big ears and a curly tail. He can fly by flapping his big ears.", tags: "dog puppy white blue", size: "28 cm tall", stock: 8 },
-    { name: "Hello Kitty", price: 999, img: "image/hellokitty(1).jpg", desc: "Born in the suburbs of London, Hello Kitty wears a red ribbon on her left ear and has a twin sister, Mimmy. She always says, You can never have too many friends!", tags: "cat kitten white bow", size: "30 cm tall", stock: 15 },
-    { name: "Pompompurin", price: 849, img: "image/Pompompurin.jpg", desc: "A laidback golden retriever boy, Pompompurin's trademark is his burnt brown beret. His favourite food is mama's pudding.", tags: "dog puppy golden retriever yellow", size: "25 cm tall", stock: 6 },
-    { name: "Keropi", price: 749, img: "image/keropi1.jpg", desc: "Residing at the Donut Pond with his family, Keroppi is full of energy and popular with all the folks in Donut Pond.", tags: "frog green", size: "22 cm tall", stock: 9 },
-    { name: "Bad Badtz-Maru", price: 749, img: "image/maru.jpg", desc: "Born in Oahu, Hawaii, Badtz-maru is a mischievous penguin boy. He attracts lots of attention when he walks Pochi the alligator.", tags: "penguin black", size: "22 cm tall", stock: 7 },
-    { name: "Little Twin Stars", price: 1099, img: "image/little twin stars.jpg", desc: "Born in a galaxy far, far away on Compassion Star, Kiki and Lala are two tiny twin stars.", tags: "star stars twins", size: "2 plushies, 20 cm tall each", stock: 2 },
-    { name: "Tuxedo Sam", price: 749, img: "image/tuxedo(1).jpg", desc: "Born on Tuxedo Island in Antarctica, Tuxedo Sam is an emperor penguin boy with a collection of 365 bow ties.", tags: "penguin bow tie", size: "22 cm tall", stock: 5 },
-    { name: "Pochacco", price: 799, img: "image/pochacco꒱.jpg", desc: "Born in Uguisu Alley on the outskirts of Fuwafuwa Town, Pochacco is a curious boy dog who likes going for walks.", tags: "dog puppy white", size: "24 cm tall", stock: 11 },
-    { name: "Hangyodon", price: 699, img: "image/hangyodon.jpg", desc: "Born as a merman in China, Hangyodon is great at making people laugh. He is best friends with Sayuri, the octopus.", tags: "fish merman green", size: "22 cm tall", stock: 4 },
-    { name: "Pekkle", price: 699, img: "image/pekkle(1).jpg", desc: "Born in Cairns, Australia, Pekkle is a nice, gentle boy duck who is learning to swim from Pitch, the fish.", tags: "duck white", size: "20 cm tall", stock: 6 },
-    { name: "Gudetama", price: 599, img: "image/Sanrio Toys _ Sanrio Gudetama Yellow And White Plush _ Color_ White_Yellow _ Size_ Osbb.jpg", desc: "Like an egg, Gudetama has no gender. It never eats and never gets hungry, but it likes to sip soy sauce.", tags: "egg yellow lazy", size: "18 cm wide", stock: 14 },
-    { name: "Aggretsuko", price: 949, img: "image/Sanrio Toys _ Nwt Sealed Gund Stuffed Sanrio Aggretsuko.jpg", desc: "A red panda who works in accounting, Aggretsuko copes with her true feelings by going to karaoke and singing death metal.", tags: "red panda panda", size: "25 cm tall", stock: 3 }
+    { name: "My Melody", price: 899, img: "image/web/my-melody.webp", desc: "Born at the forest in Mariland, the hood her grandma made is the hallmark of My Melody. She is cheerful and her long ears are antennas for friendship.", tags: "bunny rabbit pink", size: "25 cm tall", stock: 12 },
+    { name: "Kuromi", price: 899, img: "image/web/kuromi.webp", desc: "She may appear rowdy and free-spirited, but Kuromi is actually quite girly on the inside. Her favourite food is pickled onions.", tags: "bunny rabbit imp black", size: "25 cm tall", stock: 10 },
+    { name: "Cinnamoroll", price: 899, img: "image/web/cinnamoroll.webp", desc: "A boy puppy born far away and high above the clouds, Cinnamoroll has big ears and a curly tail. He can fly by flapping his big ears.", tags: "dog puppy white blue", size: "28 cm tall", stock: 8 },
+    { name: "Hello Kitty", price: 999, img: "image/web/hello-kitty.webp", desc: "Born in the suburbs of London, Hello Kitty wears a red ribbon on her left ear and has a twin sister, Mimmy. She always says, You can never have too many friends!", tags: "cat kitten white bow", size: "30 cm tall", stock: 15 },
+    { name: "Pompompurin", price: 849, img: "image/web/pompompurin.webp", desc: "A laidback golden retriever boy, Pompompurin's trademark is his burnt brown beret. His favourite food is mama's pudding.", tags: "dog puppy golden retriever yellow", size: "25 cm tall", stock: 6 },
+    { name: "Keropi", price: 749, img: "image/web/keropi.webp", desc: "Residing at the Donut Pond with his family, Keroppi is full of energy and popular with all the folks in Donut Pond.", tags: "frog green", size: "22 cm tall", stock: 9 },
+    { name: "Bad Badtz-Maru", price: 749, img: "image/web/bad-badtz-maru.webp", desc: "Born in Oahu, Hawaii, Badtz-maru is a mischievous penguin boy. He attracts lots of attention when he walks Pochi the alligator.", tags: "penguin black", size: "22 cm tall", stock: 7 },
+    { name: "Little Twin Stars", price: 1099, img: "image/web/little-twin-stars.webp", desc: "Born in a galaxy far, far away on Compassion Star, Kiki and Lala are two tiny twin stars.", tags: "star stars twins", size: "2 plushies, 20 cm tall each", stock: 2 },
+    { name: "Tuxedo Sam", price: 749, img: "image/web/tuxedo-sam.webp", desc: "Born on Tuxedo Island in Antarctica, Tuxedo Sam is an emperor penguin boy with a collection of 365 bow ties.", tags: "penguin bow tie", size: "22 cm tall", stock: 5 },
+    { name: "Pochacco", price: 799, img: "image/web/pochacco.webp", desc: "Born in Uguisu Alley on the outskirts of Fuwafuwa Town, Pochacco is a curious boy dog who likes going for walks.", tags: "dog puppy white", size: "24 cm tall", stock: 11 },
+    { name: "Hangyodon", price: 699, img: "image/web/hangyodon.webp", desc: "Born as a merman in China, Hangyodon is great at making people laugh. He is best friends with Sayuri, the octopus.", tags: "fish merman green", size: "22 cm tall", stock: 4 },
+    { name: "Pekkle", price: 699, img: "image/web/pekkle.webp", desc: "Born in Cairns, Australia, Pekkle is a nice, gentle boy duck who is learning to swim from Pitch, the fish.", tags: "duck white", size: "20 cm tall", stock: 6 },
+    { name: "Gudetama", price: 599, img: "image/web/gudetama.webp", desc: "Like an egg, Gudetama has no gender. It never eats and never gets hungry, but it likes to sip soy sauce.", tags: "egg yellow lazy", size: "18 cm wide", stock: 14 },
+    { name: "Aggretsuko", price: 949, img: "image/web/aggretsuko.webp", desc: "A red panda who works in accounting, Aggretsuko copes with her true feelings by going to karaoke and singing death metal.", tags: "red panda panda", size: "25 cm tall", stock: 3 }
 ];
 
 /* Category products.
    Add products to a category's list like this:
-   { name: 'Boba the Giant Panda', img: 'image/panda.jpg', price: 1299, oldPrice: 1599,
+   { name: 'Boba the Giant Panda', img: 'image/web/panda.webp', price: 1299, oldPrice: 1599,
      desc: 'A big, huggable panda...', size: '40 cm tall', stock: 5 }
    oldPrice is optional: when it's there the card shows a "Sale" badge.
    desc, size, stock, photos, material and care work the same as for the Sanrio plushies above.
@@ -178,6 +178,8 @@ function buildProductCard(p, animate) {
     const img = document.createElement('img');
     img.src = p.img;
     img.alt = p.name;
+    img.loading = 'lazy';   // only downloads when the card scrolls into view
+    img.decoding = 'async';
     imgWrap.appendChild(img);
 
     const onSale = p.price != null && p.oldPrice && p.oldPrice > p.price;

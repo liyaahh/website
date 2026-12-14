@@ -493,6 +493,7 @@ function makeImg(src) {
     const img = document.createElement('img');
     img.src = src;
     img.alt = '';
+    img.loading = 'lazy';
     return img;
 }
 
