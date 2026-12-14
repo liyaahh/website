@@ -2062,6 +2062,268 @@ a.product-name:hover,
 }
 
 
+/* ---------- Footer (every page) ---------- */
+.site-footer {
+    margin-top: 40px;
+    padding-bottom: 10px;
+}
+
+.footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 80px;
+    margin-top: 20px;
+}
+
+.footer-col[hidden] {
+    display: none;
+}
+
+.footer-col p,
+.site-footer > p {
+    margin: 6px 0;
+    font-family: 'Courier New';
+    font-size: 14px;
+    color: rgb(66, 52, 63);
+}
+
+.site-footer .footer-heading {
+    margin-bottom: 10px;
+    font-family: "Silkscreen", sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgb(201, 165, 178);
+    text-shadow: 1px 1px 1px rgb(199, 187, 187);
+}
+
+.site-footer a {
+    color: rgb(66, 52, 63);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    outline: none;
+    color: rgb(238, 189, 211);
+    text-shadow: 0 0 8px rgba(232, 176, 197, 0.8);
+}
+
+.site-footer .footer-legal {
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.site-footer .footer-copy {
+    font-size: 13px;
+    color: rgb(150, 135, 140);
+}
+
+/* ---------- Help, Privacy and Terms pages ---------- */
+.info-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.info-intro {
+    margin: 0 0 24px;
+    font-family: 'Courier New';
+    font-size: 15px;
+    color: rgb(66, 52, 63);
+}
+
+.info-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.info-jump .icon-btn {
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.info-section {
+    margin-bottom: 22px;
+    scroll-margin-top: 60px; /* clear of the top lace when jumped to */
+}
+
+.info-section h3 {
+    margin: 0 0 12px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 24px;
+    color: rgb(201, 165, 178);
+    text-shadow: 1px 1px 1px rgb(120, 100, 110);
+    letter-spacing: 1px;
+}
+
+.info-card {
+    padding: 22px 26px;
+    background-color: rgb(255, 235, 245);
+    border: 2px solid rgb(240, 200, 215);
+    border-radius: 25px;
+    box-shadow: 0 0 15px rgba(232, 176, 197, 0.35);
+    animation: popIn 0.35s ease;
+}
+
+.info-card p,
+.info-card li,
+.faq-answer p,
+.faq-answer li {
+    text-align: left;
+    font-family: 'Courier New';
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgb(66, 52, 63);
+}
+
+.info-card p:first-child {
+    margin-top: 0;
+}
+
+.info-card p:last-child,
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.info-card ul,
+.faq-answer ul {
+    margin: 8px 0;
+    padding-left: 22px;
+}
+
+.info-card a,
+.faq-answer a {
+    color: rgb(177, 134, 150);
+    font-weight: bold;
+}
+
+.info-card a:hover,
+.faq-answer a:hover {
+    color: rgb(238, 189, 211);
+}
+
+.info-card strong,
+.faq-answer strong {
+    color: rgb(66, 52, 63);
+}
+
+/* FAQ: tap a question to open its answer */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    background-color: rgb(255, 235, 245);
+    border: 2px solid rgb(240, 200, 215);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    animation: popIn 0.35s ease;
+}
+
+.faq-item:hover,
+.faq-item[open] {
+    border-color: rgb(240, 175, 200);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 22px;
+    cursor: pointer;
+    list-style: none;
+    font-family: 'Courier New';
+    font-size: 15px;
+    font-weight: bold;
+    color: rgb(66, 52, 63);
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '+';
+    flex-shrink: 0;
+    font-size: 22px;
+    color: rgb(177, 134, 150);
+    transition: transform 0.3s ease;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-item summary:focus-visible {
+    outline: none;
+    color: rgb(185, 143, 162);
+}
+
+.faq-answer {
+    padding: 0 22px 18px;
+    animation: popIn 0.3s ease;
+}
+
+.faq-answer p:first-child {
+    margin-top: 0;
+}
+
+.fee-table {
+    width: 100%;
+    margin: 6px 0 10px;
+    border-collapse: collapse;
+    font-family: 'Courier New';
+    font-size: 14px;
+    color: rgb(66, 52, 63);
+}
+
+.fee-table th,
+.fee-table td {
+    padding: 8px 6px;
+    text-align: left;
+    border-top: 2px dashed rgb(240, 200, 215);
+}
+
+.fee-table th {
+    font-family: "Silkscreen", sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: rgb(185, 143, 162);
+}
+
+.info-updated {
+    margin-top: 6px;
+    font-family: 'Courier New';
+    font-size: 13px;
+    color: rgb(150, 135, 140);
+}
+
+/* checkout: help link under the order summary */
+.checkout-help {
+    margin: 12px 0 0;
+    font-family: 'Courier New';
+    font-size: 13px;
+    color: rgb(150, 135, 140);
+}
+
+.checkout-help a {
+    color: rgb(177, 134, 150);
+    font-weight: bold;
+}
+
+
 /* =====================================================================
    Phones and tablets
    Wide screens (over 1340px) keep the original desktop layout exactly.
@@ -2586,5 +2848,82 @@ a.product-name:hover,
 
     .related {
         margin-top: 36px;
+    }
+
+    /* ---------- footer + help pages ---------- */
+    .footer-grid {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .info-page {
+        padding: 0 4px;
+    }
+
+    .info-card {
+        padding: 18px 16px;
+        border-radius: 20px;
+    }
+
+    .info-card p,
+    .info-card li,
+    .faq-answer p,
+    .faq-answer li,
+    .faq-item summary {
+        font-size: 14px;
+    }
+
+    .faq-item summary {
+        padding: 14px 16px;
+    }
+
+    .faq-answer {
+        padding: 0 16px 16px;
+    }
+
+    .info-section h3 {
+        font-size: 21px;
+    }
+}
+
+/* ---------- Music on/off button (home page) ---------- */
+.music-btn {
+    position: fixed;
+    left: 54px;
+    bottom: 54px;
+    z-index: 950; /* above the lace, below pop-ups */
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    box-shadow: 0 0 10px rgba(232, 176, 197, 0.45);
+}
+
+.music-btn.playing {
+    background-color: rgb(250, 223, 233);
+    border-color: rgb(240, 175, 200);
+    animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(232, 176, 197, 0.5); }
+    50%      { box-shadow: 0 0 18px rgba(232, 176, 197, 0.95); }
+}
+
+@media (max-width: 600px) {
+    .music-btn {
+        left: 28px;
+        bottom: 30px;
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-btn.playing {
+        animation: none;
     }
 }

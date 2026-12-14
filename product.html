@@ -9,6 +9,15 @@
     <link rel="stylesheet" href="bago.css">
     <link rel="icon" type="image/jpg" href="image/cute angelic my melody pfp♡✙ς.jpg">
     <title>Plushies Paradise -`♡´-</title>
+    <meta name="description" content="A cute, squishy plushie from Plushies Paradise, delivered anywhere in the Philippines.">
+    <!-- link previews (Messenger, Facebook, etc.). After the site is online, change the image to its full link,
+             e.g. https://yourname.github.io/your-repo/image/hellokitty-transparent.webp -->
+    <meta property="og:site_name" content="Plushies Paradise">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Plushies Paradise">
+    <meta property="og:description" content="A cute, squishy plushie from Plushies Paradise, delivered anywhere in the Philippines.">
+    <meta property="og:image" content="image/hellokitty-transparent.webp">
+    <meta name="theme-color" content="#fadfe9">
 </head>
 
 <body>
@@ -30,9 +39,9 @@
     </div>
 
     <div class="header-bar">
-        <a href="bago.html" class="back-btn icon-btn">‹ Home</a>
+        <a href="index.html" class="back-btn icon-btn">‹ Home</a>
 
-        <h1 id="title"><a href="bago.html" class="title-link">Plushies Paradise</a></h1>
+        <h1 id="title"><a href="index.html" class="title-link">Plushies Paradise</a></h1>
 
         <div id="toast"></div>
 
@@ -85,7 +94,7 @@
     <div id="product-missing" class="no-results" hidden>
         <p class="no-results-title">Plushie not found ₍ ᐢ.ˬ.ᐢ₎</p>
         <p>It may have moved or been renamed. Try searching for it instead.</p>
-        <a href="bago.html" class="icon-btn modal-add-btn checkout-btn">Back to home ♡</a>
+        <a href="index.html" class="icon-btn modal-add-btn checkout-btn">Back to home ♡</a>
     </div>
 
     <section id="related" class="related" hidden>
@@ -148,13 +157,27 @@
     <br>
     <br>
 
-<footer>
-            <hr id="footer">
-    <p>CONTACT US</p>   
-    <p>+639942004898</p>
-    <p>plushiesparadise@gmail.com</p>
-    <p>© 2026 Plushies Paradise</p>
-
+<footer class="site-footer">
+    <hr id="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <p class="footer-heading">Contact us</p>
+            <p><a href="tel:+639942004898" data-shop-link="phone">+639942004898</a></p>
+            <p><a href="mailto:plushiesparadise@gmail.com" data-shop-link="email">plushiesparadise@gmail.com</a></p>
+        </div>
+        <div class="footer-col">
+            <p class="footer-heading">Help</p>
+            <p><a href="help.html">FAQ</a></p>
+            <p><a href="help.html#shipping">Shipping &amp; delivery</a></p>
+            <p><a href="help.html#returns">Returns &amp; damaged items</a></p>
+        </div>
+        <div class="footer-col" id="footer-social" hidden>
+            <p class="footer-heading">Follow us</p>
+            <div id="footer-social-links"></div>
+        </div>
+    </div>
+    <p class="footer-legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+    <p class="footer-copy">© 2026 Plushies Paradise</p>
 </footer>
 
 <script src="script.js"></script>

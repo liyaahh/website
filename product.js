@@ -9,7 +9,7 @@ function el(id) {
 /* ---------- Breadcrumb: Home › Sanrio › Kuromi ---------- */
 function renderBreadcrumb() {
     const nav = el('breadcrumb');
-    const parts = [{ text: 'Home', href: 'bago.html' }];
+    const parts = [{ text: 'Home', href: 'index.html' }];
     if (entry) {
         parts.push(entry.categorySlug
             ? { text: entry.group, href: 'category.html?animal=' + entry.categorySlug }

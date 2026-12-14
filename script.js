@@ -644,3 +644,88 @@ document.addEventListener('click', function(e) {
         showToast('Remove unavailable items first ♡');
     }
 });
+
+/* ---------- Shop info: footer social links + details on the Help / Privacy / Terms pages ---------- */
+window.addEventListener('DOMContentLoaded', function() {
+    if (typeof SHOP_INFO === 'undefined') return;
+
+    // <span data-shop="returnDays"></span> -> the value from SHOP_INFO in products.js
+    document.querySelectorAll('[data-shop]').forEach(function(node) {
+        const value = SHOP_INFO[node.dataset.shop];
+        if (value !== undefined && value !== '') node.textContent = value;
+    });
+
+    // phone / email links
+    document.querySelectorAll('[data-shop-link]').forEach(function(link) {
+        const key = link.dataset.shopLink;
+        const value = SHOP_INFO[key];
+        if (!value) return;
+        link.textContent = value;
+        link.href = (key === 'email' ? 'mailto:' : 'tel:') + value.replace(/\s/g, '');
+    });
+
+    // social links: only the ones that are filled in
+    const box = document.getElementById('footer-social-links');
+    if (!box) return;
+    [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].forEach(function(pair) {
+        const url = SHOP_INFO[pair[0]];
+        if (!url || !/^https:\/\//.test(url)) return;
+        const p = document.createElement('p');
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = pair[1];
+        p.appendChild(a);
+        box.appendChild(p);
+    });
+    document.getElementById('footer-social').hidden = box.children.length === 0;
+});
+
+/* ---------- Music on/off (home page) ----------
+   Music never starts by itself: the shopper turns it on with the 🔇/🔊 button.
+   Their choice is remembered, so if they turned it on last time it starts again
+   (browsers wait for the first tap or click on the page before allowing sound).
+*/
+(function() {
+    const music = document.getElementById('bg-music');
+    const btn = document.getElementById('music-btn');
+    if (!music || !btn) return;
+    music.volume = 0.5;
+
+    function paint(on) {
+        btn.textContent = on ? '🔊' : '🔇';
+        btn.setAttribute('aria-pressed', on);
+        btn.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on');
+        btn.title = btn.getAttribute('aria-label');
+        btn.classList.toggle('playing', on);
+    }
+
+    function start() {
+        return music.play().then(function() { paint(true); return true; })
+            .catch(function() { paint(false); return false; });
+    }
+
+    btn.addEventListener('click', function() {
+        if (music.paused) {
+            localStorage.setItem('plushies-music', 'on');
+            start();
+        } else {
+            music.pause();
+            localStorage.setItem('plushies-music', 'off');
+            paint(false);
+        }
+    });
+
+    // turned on last time: try again now, or as soon as the page is first tapped
+    if (localStorage.getItem('plushies-music') === 'on') {
+        start().then(function(ok) {
+            if (ok) return;
+            const resume = function(e) {
+                if (e.target.closest('#music-btn')) return; // the button handles itself
+                if (localStorage.getItem('plushies-music') === 'on' && music.paused) start();
+            };
+            document.addEventListener('pointerdown', resume, { once: true });
+        });
+    }
+})();

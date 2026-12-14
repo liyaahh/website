@@ -9,6 +9,16 @@
     <link rel="stylesheet" href="bago.css">
     <link rel="icon" type="image/jpg" href="image/cute angelic my melody pfp♡✙ς.jpg">
     <title>Plushies Paradise -`♡´-</title>
+    <meta name="description" content="Checkout at Plushies Paradise.">
+    <meta name="robots" content="noindex">
+    <!-- link previews (Messenger, Facebook, etc.). After the site is online, change the image to its full link,
+             e.g. https://yourname.github.io/your-repo/image/hellokitty-transparent.webp -->
+    <meta property="og:site_name" content="Plushies Paradise">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Checkout | Plushies Paradise">
+    <meta property="og:description" content="Checkout at Plushies Paradise.">
+    <meta property="og:image" content="image/hellokitty-transparent.webp">
+    <meta name="theme-color" content="#fadfe9">
 </head>
 
 <body>
@@ -30,9 +40,9 @@
     </div>
 
     <div class="header-bar">
-        <a href="bago.html" class="back-btn icon-btn">‹ Home</a>
+        <a href="index.html" class="back-btn icon-btn">‹ Home</a>
 
-        <h1 id="title"><a href="bago.html" class="title-link">Plushies Paradise</a></h1>
+        <h1 id="title"><a href="index.html" class="title-link">Plushies Paradise</a></h1>
 
         <div id="toast"></div>
 
@@ -49,14 +59,14 @@
     <div id="checkout-empty" class="no-results" hidden>
         <p class="no-results-title">Your cart is empty ₍ ᐢ.ˬ.ᐢ₎</p>
         <p>Add some squishy friends before checking out.</p>
-        <a href="bago.html" class="icon-btn modal-add-btn checkout-btn">Browse plushies ♡</a>
+        <a href="index.html" class="icon-btn modal-add-btn checkout-btn">Browse plushies ♡</a>
     </div>
 
     <!-- stays on the page after the order is placed (behind the pop-up) -->
     <div id="checkout-done" class="no-results" hidden>
         <p class="no-results-title">Thank you for your order! ♡</p>
         <p id="checkout-done-text"></p>
-        <a href="bago.html" class="icon-btn modal-add-btn checkout-btn">Continue shopping ♡</a>
+        <a href="index.html" class="icon-btn modal-add-btn checkout-btn">Continue shopping ♡</a>
     </div>
 
     <div id="checkout-layout" class="checkout-layout">
@@ -145,6 +155,7 @@
             <div class="summary-line summary-total"><span>Total</span><span id="summary-total"></span></div>
             <button type="submit" form="checkout-form" id="place-order" class="icon-btn modal-add-btn place-order-btn">Place Order ♡</button>
             <p id="summary-warning" class="summary-warning" hidden></p>
+            <p class="checkout-help">Questions about delivery or payment? <a href="help.html" target="_blank" rel="noopener">See our FAQ</a></p>
         </aside>
     </div>
 
@@ -156,7 +167,7 @@
                 <p class="order-number">Order <strong id="order-number"></strong></p>
                 <p id="order-message"></p>
                 <p id="order-test-note" class="order-test-note" hidden></p>
-                <a href="bago.html" class="icon-btn modal-add-btn checkout-btn">Continue shopping ♡</a>
+                <a href="index.html" class="icon-btn modal-add-btn checkout-btn">Continue shopping ♡</a>
             </div>
         </div>
     </div>
@@ -216,13 +227,27 @@
     <br>
     <br>
 
-<footer>
-            <hr id="footer">
-    <p>CONTACT US</p>   
-    <p>+639942004898</p>
-    <p>plushiesparadise@gmail.com</p>
-    <p>© 2026 Plushies Paradise</p>
-
+<footer class="site-footer">
+    <hr id="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <p class="footer-heading">Contact us</p>
+            <p><a href="tel:+639942004898" data-shop-link="phone">+639942004898</a></p>
+            <p><a href="mailto:plushiesparadise@gmail.com" data-shop-link="email">plushiesparadise@gmail.com</a></p>
+        </div>
+        <div class="footer-col">
+            <p class="footer-heading">Help</p>
+            <p><a href="help.html">FAQ</a></p>
+            <p><a href="help.html#shipping">Shipping &amp; delivery</a></p>
+            <p><a href="help.html#returns">Returns &amp; damaged items</a></p>
+        </div>
+        <div class="footer-col" id="footer-social" hidden>
+            <p class="footer-heading">Follow us</p>
+            <div id="footer-social-links"></div>
+        </div>
+    </div>
+    <p class="footer-legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+    <p class="footer-copy">© 2026 Plushies Paradise</p>
 </footer>
 
 <script src="script.js"></script>

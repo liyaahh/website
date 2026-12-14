@@ -10,6 +10,15 @@
 <link rel="icon" type="image/jpg" href="image/cute angelic my melody pfp♡✙ς.jpg">
 
 <title>Plushies Paradise -`♡´-</title>
+    <meta name="description" content="Cute, squishy and huggable plushies: Sanrio friends, bears, bunnies, axolotls and more. Delivered anywhere in the Philippines.">
+    <!-- link previews (Messenger, Facebook, etc.). After the site is online, change the image to its full link,
+             e.g. https://yourname.github.io/your-repo/image/hellokitty-transparent.webp -->
+    <meta property="og:site_name" content="Plushies Paradise">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Plushies Paradise">
+    <meta property="og:description" content="Cute, squishy and huggable plushies: Sanrio friends, bears, bunnies, axolotls and more. Delivered anywhere in the Philippines.">
+    <meta property="og:image" content="image/hellokitty-transparent.webp">
+    <meta name="theme-color" content="#fadfe9">
     </head>
     
 
@@ -41,9 +50,11 @@
              
     
     <div> <img id="gif" src="image/hellokitty-transparent.webp" alt="Hello Kitty waving" style="display: block; margin: 0 auto;" height="150" width="150" controls autoplay loop class="centered-image" ></div>
-    <audio autoplay loop>
+    <!-- background music: only plays after the shopper turns it on with the 🔇/🔊 button -->
+    <audio id="bg-music" loop preload="none">
         <source src = "music/Chubby Hamster  귀여운 음악  cute music  통통한 햄스터 브금 ᐢ.  .ᐢ.mp3">
     </audio>
+    <button type="button" id="music-btn" class="icon-btn music-btn" aria-pressed="false" aria-label="Turn music on" title="Turn music on">🔇</button>
     
     <p id="smol" align="center">
         <i>Life is better with plushies! <br> Find cute, squishy, and huggable friends ready to join your adventures!</i> ₍ ᐢ.ˬ.ᐢ₎
@@ -267,13 +278,27 @@
         <br>
 
 
-<footer>
-            <hr id="footer">
-    <p>CONTACT US</p>   
-    <p>+639942004898</p>
-    <p>plushiesparadise@gmail.com</p>
-    <p>© 2026 Plushies Paradise</p>
-
+<footer class="site-footer">
+    <hr id="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <p class="footer-heading">Contact us</p>
+            <p><a href="tel:+639942004898" data-shop-link="phone">+639942004898</a></p>
+            <p><a href="mailto:plushiesparadise@gmail.com" data-shop-link="email">plushiesparadise@gmail.com</a></p>
+        </div>
+        <div class="footer-col">
+            <p class="footer-heading">Help</p>
+            <p><a href="help.html">FAQ</a></p>
+            <p><a href="help.html#shipping">Shipping &amp; delivery</a></p>
+            <p><a href="help.html#returns">Returns &amp; damaged items</a></p>
+        </div>
+        <div class="footer-col" id="footer-social" hidden>
+            <p class="footer-heading">Follow us</p>
+            <div id="footer-social-links"></div>
+        </div>
+    </div>
+    <p class="footer-legal"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+    <p class="footer-copy">© 2026 Plushies Paradise</p>
 </footer>
 
 <script src="script.js"></script>

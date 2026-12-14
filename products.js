@@ -66,6 +66,26 @@ const DEFAULT_DETAILS = {
 /* Stock label rules: at or below this number the page says "Only N left!" */
 const LOW_STOCK = 3;
 
+/* ---------- Shop info: used by the footer and the Help, Privacy and Terms pages ----------
+   Change these to your real details. Social links left as '' are simply not shown. */
+const SHOP_INFO = {
+    name: 'Plushies Paradise',
+    email: 'plushiesparadise@gmail.com',
+    phone: '+639942004898',
+    instagram: '',   // e.g. 'https://www.instagram.com/plushiesparadise'
+    tiktok: '',      // e.g. 'https://www.tiktok.com/@plushiesparadise'
+    facebook: '',    // e.g. 'https://www.facebook.com/plushiesparadise'
+
+    // PLACEHOLDERS: check these match how you actually run the shop
+    deliveryAreas: 'anywhere in the Philippines',
+    processingTime: '1–2 business days',   // time to pack an order before it ships
+    replyTime: 'within 24 hours',          // how fast you message customers after an order
+    paymentDeadline: '48 hours',           // for GCash / Maya / bank transfer orders
+    returnDays: 7,                         // days to report a damaged or wrong item
+    keepOrdersFor: '2 years',              // how long order details are kept (privacy policy)
+    policyUpdated: 'December 14, 2026'     // change when you edit the Privacy or Terms page
+};
+
 /* ---------- Shop settings for checkout (change these to suit your shop) ---------- */
 const SHIPPING_OPTIONS = [
     { id: 'standard', name: 'Standard Delivery', detail: '3–5 business days', fee: 120 },
