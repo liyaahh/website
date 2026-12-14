@@ -675,18 +675,6 @@ document.querySelectorAll('.search-bar').forEach(function(form) {
     });
 });
 
-/* ---------- Prices under the Sanrio cards on the home page ---------- */
-window.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.container .item').forEach(function(item) {
-        const name = item.querySelector('.dt').textContent.trim();
-        const label = priceLabel(name, null, 'item-price');
-        if (label) {
-            if (isSoldOut(name)) label.textContent += ' · Sold out';
-            item.appendChild(label);
-        }
-    });
-});
-
 // a disabled Checkout link (unpriced items in the cart) shouldn't go anywhere
 document.addEventListener('click', function(e) {
     const btn = e.target.closest('#checkout-btn.disabled');

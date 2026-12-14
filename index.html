@@ -133,94 +133,36 @@
 
 <hr id="dash">
 <br>
-    <h2 align="center"> Sanrio Characters 𑣲⋆ </h2>
+    <h2 align="center" id="products-title"> Products 𑣲⋆ </h2>
 
-    <div class="container">
-
-        <a class="item" href="product.html?id=my-melody">
-            <img src="image/web/my-melody.webp" loading="lazy" decoding="async" class="centered-image" id="images"> 
-            <h1 class="dt" style="text-align: center;"> My Melody </h1> 
-            
-         </a>
-
-       <a class="item" href="product.html?id=kuromi">
-            <img src="image/web/kuromi.webp" loading="lazy" decoding="async" class="centered-image" id="images"> 
-            <h1 class="dt" style="text-align: center;"> Kuromi </h1> 
-
-        </a>
-
-        <a class="item" href="product.html?id=cinnamoroll">
-            <img src="image/web/cinnamoroll.webp" loading="lazy" decoding="async" class="centered-image" id="images" >
-            <h1 class="dt" style="text-align: center;"> Cinnamoroll </h1> 
-
-        </a>
-
-        <a class="item" href="product.html?id=hello-kitty">
-            <img src="image/web/hello-kitty.webp" loading="lazy" decoding="async" class="centered-image" id="images"> 
-            <h1 class="dt" style="text-align: center;"> Hello Kitty </h1> 
-            
-         </a>
-
-         <a class="item" href="product.html?id=pompompurin">
-            <img src="image/web/pompompurin.webp" loading="lazy" decoding="async" class="centered-image" id="images" >
-            <h1 class="dt" style="text-align: center;"> Pompompurin </h1> 
-
-        </a>
-
-        <a class="item" href="product.html?id=keropi">
-            <img src="image/web/keropi.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Keropi </h1> 
-
-        </a> 
-
-        <a class="item" href="product.html?id=bad-badtz-maru">
-            <img src="image/web/bad-badtz-maru.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Bad Badtz-Maru </h1> 
-
-        </a>
-
-        <a class="item" href="product.html?id=little-twin-stars">
-            <img src="image/web/little-twin-stars.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Little Twin Stars </h1> 
-
-        </a>
-
-         <a class="item" href="product.html?id=tuxedo-sam">
-            <img src="image/web/tuxedo-sam.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Tuxedo Sam </h1> 
-
-        </a>
-
-         <a class="item" href="product.html?id=pochacco">
-            <img src="image/web/pochacco.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Pochacco </h1> 
-
-        </a>
-
-         <a class="item" href="product.html?id=hangyodon">
-            <img src="image/web/hangyodon.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Hangyodon </h1> 
-
-        </a>
-
-         <a class="item" href="product.html?id=pekkle">
-            <img src="image/web/pekkle.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Pekkle </h1> 
-
-        </a>
-
-         <a class="item" href="product.html?id=gudetama">
-            <img src="image/web/gudetama.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Gudetama </h1> 
-
-        </a>
-
-         <a class="item" href="product.html?id=aggretsuko">
-            <img src="image/web/aggretsuko.webp" loading="lazy" decoding="async" class="centered-image" id="images">
-            <h1 class="dt" style="text-align: center;"> Aggretsuko </h1> 
-
-        </a>
+    <!-- every plushie in the shop (built by home.js from products.js), with sort and filter -->
+    <div class="category-toolbar home-toolbar">
+        <div class="toolbar-left">
+            <div class="sort-wrap">
+                <button class="icon-btn sort-btn" id="sort-btn" aria-haspopup="true" aria-expanded="false">
+                    Sort: <span id="sort-label">Featured</span> ▾
+                </button>
+                <div class="sort-menu" id="sort-menu" role="menu">
+                    <button class="sort-option active" data-sort="featured" role="menuitem">Featured</button>
+                    <button class="sort-option" data-sort="price-asc" role="menuitem">Price: Low to High</button>
+                    <button class="sort-option" data-sort="price-desc" role="menuitem">Price: High to Low</button>
+                    <button class="sort-option" data-sort="name" role="menuitem">Name: A to Z</button>
+                </div>
+            </div>
+            <div class="sort-wrap">
+                <button class="icon-btn sort-btn" id="filter-btn" aria-haspopup="true" aria-expanded="false">
+                    Show: <span id="filter-label">All</span> ▾
+                </button>
+                <div class="sort-menu" id="filter-menu" role="menu"></div>
+            </div>
         </div>
+        <div class="toolbar-right">
+            <button class="icon-btn stock-btn" id="stock-btn" aria-pressed="false">In stock only</button>
+            <span id="item-count" class="item-count">0 items</span>
+        </div>
+    </div>
+
+    <div class="container product-shelf" id="home-products"></div>
 
 <div id="cart-overlay" class="modal-overlay" onclick="closeModal('cart-overlay')">
     <div class="modal-box modal-box-small" onclick="event.stopPropagation()">
@@ -307,6 +249,7 @@
 
 <script src="script.js"></script>
 <script src="products.js"></script>
+<script src="home.js"></script>
         </body>
 
 

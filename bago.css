@@ -2325,6 +2325,72 @@ a.product-name:hover,
 }
 
 
+/* ---------- Home page "Products" section (built by home.js) ---------- */
+/* Same cards and spacing as the original 4-column Sanrio grid, but it wraps,
+   so any number of plushies fits and a short last row sits in the middle. */
+/* wide screens only: narrower screens use the tablet/phone grid rules further down */
+@media (min-width: 1341px) {
+    .container.product-shelf {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 45px; /* 305px cards + 45px = the same 350px rows as before */
+        column-gap: clamp(20px, calc((100% - 1200px) / 3 - 1px), 149px);
+    }
+
+    .container.product-shelf .item {
+        width: 300px;
+        height: auto;
+    }
+}
+
+.container.product-shelf.is-empty {
+    display: block;
+}
+
+.shelf-pop {
+    animation: popIn 0.35s ease;
+}
+
+.item-old-price {
+    font-weight: normal;
+    font-size: 0.85em;
+    color: rgb(170, 150, 160);
+}
+
+.category-toolbar.home-toolbar {
+    margin-top: 10px;
+    padding: 0;   /* home.js sets the width so the edges line up with the photos below */
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* stays against the right edge even when the toolbar wraps onto two lines (phones) */
+.home-toolbar .toolbar-right {
+    margin-left: auto;
+}
+
+.stock-btn.active {
+    color: rgb(217, 153, 182);
+    border-color: rgb(255, 150, 190);
+    background-color: rgb(255, 230, 240);
+    box-shadow: 0 0 12px rgba(232, 176, 197, 0.6);
+}
+
+.stock-btn.active::before {
+    content: '♥ ';
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shelf-pop {
+        animation: none;
+    }
+}
+
 /* =====================================================================
    Phones and tablets
    Wide screens (over 1340px) keep the original desktop layout exactly.
@@ -2529,6 +2595,7 @@ a.product-name:hover,
         width: 100%;
         height: auto;
         aspect-ratio: 1 / 1;
+        box-sizing: border-box; /* border inside the width, so photos don't poke 4px past their column */
     }
 
     .dt {
