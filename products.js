@@ -40,6 +40,8 @@ const SANRIO_PLUSHIES = [
    Every plushie needs its own name: the name is used for its product page link.
 */
 const CATEGORIES = {
+    // the Sanrio list above, shown as its own category too (category.html?animal=sanrio)
+    sanrio:    { name: 'Sanrio',    subtitle: 'All your favourite Sanrio friends',    products: SANRIO_PLUSHIES },
     bears:     { name: 'Bears',     subtitle: 'Big, cuddly and ready for bear hugs',  products: [] },
     bunnies:   { name: 'Bunnies',   subtitle: 'Soft ears, softer hearts',             products: [] },
     frogs:     { name: 'Frogs',     subtitle: 'Hop into something squishy',           products: [] },
@@ -185,9 +187,7 @@ function slugify(name) {
 
 // Every plushie with where it belongs: { product, group, categorySlug }
 function allProductEntries() {
-    const list = SANRIO_PLUSHIES.map(function(p) {
-        return { product: p, group: 'Sanrio', categorySlug: null };
-    });
+    const list = [];
     Object.keys(CATEGORIES).forEach(function(slug) {
         CATEGORIES[slug].products.forEach(function(p) {
             list.push({ product: p, group: CATEGORIES[slug].name, categorySlug: slug });
@@ -217,15 +217,14 @@ function isSoldOut(name, img) {
 /* ---------- Price lookup (used by the cart and checkout) ---------- */
 // Finds the current price of a cart item, so the cart always shows today's prices
 function findProduct(name, img) {
-    const sanrio = SANRIO_PLUSHIES.find(function(p) { return p.name === name; });
-    if (sanrio) return sanrio;
     let found = null;
     Object.keys(CATEGORIES).forEach(function(slug) {
         CATEGORIES[slug].products.forEach(function(p) {
             if (!found && p.name === name && (!img || p.img === img)) found = p;
         });
     });
-    return found;
+    // a Sanrio plushie saved in a cart before its photo moved still finds its price by name
+    return found || SANRIO_PLUSHIES.find(function(p) { return p.name === name; }) || null;
 }
 
 function priceOf(name, img) {
@@ -303,12 +302,7 @@ function buildProductCard(p, animate) {
 /* ---------- Search ---------- */
 // Every plushie in one list, with the text search looks through
 function allPlushies() {
-    const list = SANRIO_PLUSHIES.map(function(p) {
-        return {
-            name: p.name, img: p.img, price: p.price, oldPrice: p.oldPrice, stock: p.stock, group: 'Sanrio',
-            text: [p.name, p.desc, p.tags, 'sanrio'].join(' ')
-        };
-    });
+    const list = [];
     Object.keys(CATEGORIES).forEach(function(slug) {
         const cat = CATEGORIES[slug];
         cat.products.forEach(function(p) {
