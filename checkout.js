@@ -45,6 +45,25 @@ function buildChoices(containerId, name, options, describe) {
 buildChoices('shipping-options', 'shipping', SHIPPING_OPTIONS, function(opt) {
     return opt.fee === 0 ? 'Free' : money(opt.fee);
 });
+
+// show "Free" (with the usual price crossed out) on options that free delivery covers right now
+function updateDeliveryPrices(subtotal) {
+    form.querySelectorAll('input[name="shipping"]').forEach(function(input) {
+        const opt = SHIPPING_OPTIONS.find(function(o) { return o.id === input.value; });
+        const side = input.closest('.choice').querySelector('.choice-extra');
+        if (!opt || !side) return;
+        const fee = deliveryFee(opt, subtotal);
+        side.innerHTML = '';
+        if (fee === 0 && opt.fee > 0) {
+            const was = document.createElement('s');
+            was.textContent = money(opt.fee);
+            side.appendChild(was);
+            side.appendChild(document.createTextNode(' Free'));
+        } else {
+            side.textContent = fee === 0 ? 'Free' : money(fee);
+        }
+    });
+}
 buildChoices('payment-options', 'payment', PAYMENT_METHODS, function() { return ''; });
 
 function selectedOption(name, list) {
@@ -102,9 +121,12 @@ function renderSummary() {
     const subtotal = cartSubtotal();
     document.getElementById('summary-subtotal').textContent = money(subtotal);
     document.getElementById('summary-shipping-label').textContent = 'Shipping (' + shipping.name + ')';
-    document.getElementById('summary-shipping').textContent = shipping.fee === 0 ? 'Free' : money(shipping.fee);
-    const promo = renderPromo(subtotal, shipping.fee);
-    document.getElementById('summary-total').textContent = money(subtotal - promo.discount + shipping.fee);
+    const fee = deliveryFee(shipping, subtotal);
+    document.getElementById('summary-shipping').textContent = fee === 0 ? 'Free' : money(fee);
+    updateDeliveryPrices(subtotal);
+    renderFreeDeliveryBar(document.getElementById('checkout-free-bar'), subtotal);
+    const promo = renderPromo(subtotal, fee);
+    document.getElementById('summary-total').textContent = money(subtotal - promo.discount + fee);
 
     const problem = cartProblem();
     const blocked = !!problem;
@@ -136,7 +158,10 @@ function renderPromo(subtotal, shippingFee) {
     applied.hidden = false;
     document.getElementById('promo-code').textContent = result.promo ? result.promo.code : promoCode;
     document.getElementById('promo-label').textContent = result.promo && result.promo.label ? result.promo.label : '';
-    message.textContent = result.ok ? (result.discount > 0 ? 'You save ' + money(result.discount) + ' ♡' : '') : result.message;
+    message.textContent = result.ok
+        ? (result.discount > 0 ? 'You save ' + money(result.discount) + ' ♡'
+           : result.promo.type === 'freeship' ? 'Your delivery is already free ♡' : '')
+        : result.message;
     message.classList.toggle('promo-problem', !result.ok);
     line.hidden = !result.ok || result.discount <= 0;
     document.getElementById('summary-discount-label').textContent = 'Promo (' + (result.promo ? result.promo.code : '') + ')';
@@ -154,7 +179,7 @@ function applyPromo() {
         input.focus();
         return;
     }
-    const result = checkPromo(typed, cartSubtotal(), selectedOption('shipping', SHIPPING_OPTIONS).fee);
+    const result = checkPromo(typed, cartSubtotal(), deliveryFee(selectedOption('shipping', SHIPPING_OPTIONS), cartSubtotal()));
     // unknown or expired codes are not applied; codes that just need a bigger order are, with a hint
     if (!result.ok && result.reason !== 'minimum') {
         message.textContent = result.message;
@@ -272,7 +297,8 @@ form.addEventListener('submit', async function(e) {
     const shipping = selectedOption('shipping', SHIPPING_OPTIONS);
     const payment = selectedOption('payment', PAYMENT_METHODS);
     const subtotal = cartSubtotal();
-    const promo = promoCode ? checkPromo(promoCode, subtotal, shipping.fee) : { ok: false, discount: 0 };
+    const fee = deliveryFee(shipping, subtotal);
+    const promo = promoCode ? checkPromo(promoCode, subtotal, fee) : { ok: false, discount: 0 };
 
     const order = {
         number: orderNumber || (orderNumber = makeOrderNumber()),
@@ -283,7 +309,7 @@ form.addEventListener('submit', async function(e) {
             street: data.street.trim(), barangay: data.barangay.trim(), city: data.city.trim(),
             province: data.province.trim(), zip: data.zip.trim()
         },
-        shipping: { id: shipping.id, name: shipping.name, fee: shipping.fee },
+        shipping: { id: shipping.id, name: shipping.name, fee: fee },
         payment: { id: payment.id, name: payment.name },
         notes: (data.notes || '').trim(),
         items: cartLines().map(function(line) {
@@ -292,7 +318,7 @@ form.addEventListener('submit', async function(e) {
         subtotal: subtotal,
         promo: promo.ok ? { code: promo.promo.code, discount: promo.discount } : null,
         discount: promo.ok ? promo.discount : 0,
-        total: subtotal - (promo.ok ? promo.discount : 0) + shipping.fee
+        total: subtotal - (promo.ok ? promo.discount : 0) + fee
     };
 
     const placeBtn = document.getElementById('place-order');

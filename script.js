@@ -446,6 +446,56 @@ function renderCart() {
     checkoutBtn.setAttribute('aria-disabled', blocked);
     document.getElementById('cart-note').textContent = problem || 'Shipping is added at checkout';
     summary.style.display = 'flex';
+
+    // free-delivery progress bar, just above the subtotal
+    let bar = document.getElementById('cart-free-bar');
+    if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'cart-free-bar';
+        summary.parentNode.insertBefore(bar, summary);
+    }
+    renderFreeDeliveryBar(bar, cartSubtotal());
+}
+
+/* ---------- Free-delivery progress bar (cart pop-up and checkout) ---------- */
+// Fills `box` with "You're ₱X away from free delivery" and a bar; hides it when free delivery is off.
+function renderFreeDeliveryBar(box, subtotal) {
+    if (typeof FREE_DELIVERY === 'undefined' || !FREE_DELIVERY || subtotal <= 0) {
+        box.hidden = true;
+        return;
+    }
+    const min = FREE_DELIVERY.minSubtotal;
+    const reached = subtotal >= min;
+    box.hidden = false;
+    box.className = 'free-bar' + (reached ? ' free-bar-done' : '');
+    box.innerHTML = '';
+
+    const text = document.createElement('p');
+    text.className = 'free-bar-text';
+    if (reached) {
+        text.textContent = 'Yay, ' + freeDeliveryName() + ' unlocked ♡';
+    } else {
+        text.appendChild(document.createTextNode('You\u2019re '));
+        const gap = document.createElement('strong');
+        gap.textContent = money(min - subtotal);
+        text.appendChild(gap);
+        text.appendChild(document.createTextNode(' away from ' + freeDeliveryName() + '! 🧸'));
+    }
+
+    const track = document.createElement('div');
+    track.className = 'free-bar-track';
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-label', 'Progress to ' + freeDeliveryName());
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', String(min));
+    track.setAttribute('aria-valuenow', String(Math.min(subtotal, min)));
+    const fill = document.createElement('div');
+    fill.className = 'free-bar-fill';
+    fill.style.width = Math.min(100, subtotal / min * 100) + '%';
+    track.appendChild(fill);
+
+    box.appendChild(text);
+    box.appendChild(track);
 }
 
 /* ---------- Favorites modal ---------- */

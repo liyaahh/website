@@ -299,6 +299,11 @@
         });
         table.appendChild(row);
     });
+    if (FREE_DELIVERY) {
+        const note = document.createElement('p');
+        note.textContent = 'Orders of ' + formatPrice(FREE_DELIVERY.minSubtotal) + ' or more get ' + freeDeliveryName() + ' ♡';
+        table.insertAdjacentElement('afterend', note);
+    }
 
     const list = document.getElementById('payment-list');
     PAYMENT_METHODS.forEach(function(m) {

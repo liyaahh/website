@@ -21,6 +21,9 @@ const SHOP_NAME = 'Plushies Paradise';
 // Must match SHIPPING_OPTIONS in products.js: used to double-check the shipping fee on each order.
 const SHIPPING_FEES = { standard: 120, express: 250 };
 
+// Must match FREE_DELIVERY in products.js (use null if free delivery is turned off there).
+const FREE_DELIVERY = { minSubtotal: 1500, options: ['standard'] };
+
 // Must match PROMO_CODES in products.js: used to double-check discounts on each order.
 const PROMO_CODES = [
   { code: 'LAUNCH10', type: 'percent',  value: 10,  maxDiscount: 500, expires: '2027-01-31' },
@@ -123,7 +126,8 @@ function isWholeNumber(n) {
 // Item prices come from the shopper's browser: compare them with your price list before accepting payment.
 function checkTotals(o) {
   const subtotal = o.items.reduce(function(sum, i) { return sum + i.price * i.qty; }, 0);
-  const fee = SHIPPING_FEES[o.shipping.id];
+  const freeDelivery = FREE_DELIVERY && FREE_DELIVERY.options.indexOf(o.shipping.id) !== -1 && subtotal >= FREE_DELIVERY.minSubtotal;
+  const fee = freeDelivery ? 0 : SHIPPING_FEES[o.shipping.id];
   const issues = [];
   let discount = 0;
   if (o.promo) {

@@ -92,6 +92,27 @@ const SHIPPING_OPTIONS = [
     { id: 'express',  name: 'Express Delivery',  detail: '1–2 business days', fee: 250 }
 ];
 
+/* Free delivery: once the plushies add up to at least minSubtotal pesos, the delivery options
+   listed in `options` (by id, from SHIPPING_OPTIONS above) become free. A progress bar in the cart
+   and at checkout shows shoppers how close they are.
+   To turn it off, write:  const FREE_DELIVERY = null;
+   IMPORTANT: copy any changes into FREE_DELIVERY in order-receiver/Code.gs too. */
+const FREE_DELIVERY = { minSubtotal: 1500, options: ['standard'] };
+
+// what a delivery option costs for this order, after free delivery
+function deliveryFee(option, subtotal) {
+    if (FREE_DELIVERY && FREE_DELIVERY.options.indexOf(option.id) !== -1 && subtotal >= FREE_DELIVERY.minSubtotal) return 0;
+    return option.fee;
+}
+
+// "free standard delivery" / "free delivery" (when every option qualifies)
+function freeDeliveryName() {
+    if (!FREE_DELIVERY) return '';
+    const names = SHIPPING_OPTIONS.filter(function(o) { return FREE_DELIVERY.options.indexOf(o.id) !== -1; });
+    if (names.length === SHIPPING_OPTIONS.length) return 'free delivery';
+    return 'free ' + names.map(function(o) { return o.name.toLowerCase(); }).join(' or ');
+}
+
 const PAYMENT_METHODS = [
     { id: 'cod',   name: 'Cash on Delivery', detail: 'Pay the courier when your plushies arrive' },
     { id: 'gcash', name: 'GCash',            detail: "We'll message you our GCash details to pay" },

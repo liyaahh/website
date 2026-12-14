@@ -82,6 +82,10 @@ If the website says "Couldn't place your order", see **Troubleshooting** below.
 - To reply to a shopper, just reply to the new-order email. It goes to the email address they gave.
 - The **Promo** and **Discount** columns show any promo code used. A **⚠** in **Check** that mentions a promo means the code wasn't valid for that order (for example it had expired), and the sheet shows the total without the discount.
 
+## Free delivery
+
+The free-delivery amount is also in two places that must match: `FREE_DELIVERY` in `products.js` and `FREE_DELIVERY` in `Code.gs`. If you turn it off on the website (`null`), turn it off in `Code.gs` too.
+
 ## Promo codes
 
 Promo codes live in two places, and **both must match**:
