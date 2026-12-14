@@ -3609,7 +3609,11 @@ a.product-name:hover,
 /* ---------- Accounts ---------- */
 /* header button shows the shopper's photo (or first letter) once logged in */
 .account-btn.signed-in {
-    padding: 2px;
+    /* an exact circle, same height as the other header buttons; the photo fills it edge to edge */
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
     border-color: rgb(240, 175, 200);
     overflow: hidden;
 }
@@ -3620,8 +3624,11 @@ a.product-name:hover,
     justify-content: center;
     width: 100%;
     height: 100%;
+    margin: 0;
+    border: 0;
     border-radius: 50%;
     object-fit: cover;
+    flex-shrink: 0;
 }
 
 .avatar-letter {
@@ -3842,9 +3849,6 @@ a.product-name:hover,
         height: 104px;
     }
 
-    .account-btn.signed-in {
-        padding: 2px;
-    }
 }
 
 .checkout-login p {
