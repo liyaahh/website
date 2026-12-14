@@ -55,7 +55,17 @@ const CATEGORIES = {
         { name: 'Biscuit the Fuzzy Bear', price: 699, img: 'image/web/bear-fuzzy-biscuit.webp', desc: 'An extra-shaggy beige teddy with a frayed chiffon bow. Its long, fluffy fur makes it the softest bear on the shelf.', tags: 'teddy beige fuzzy shaggy fluffy bow', size: '22 cm tall', stock: 9 },
         { name: 'Snowy Mini Bear', price: 599, img: 'image/web/bear-snowy-mini.webp', desc: 'A small, snow-white teddy with fluffy fur and a thin pink ribbon. Just the right size to hold in one hand.', tags: 'teddy white small mini pink ribbon', size: '18 cm tall', stock: 10 }
     ] },
-    bunnies:   { name: 'Bunnies',   subtitle: 'Soft ears, softer hearts',             products: [] },
+    bunnies:   { name: 'Bunnies',   subtitle: 'Soft ears, softer hearts',             products: [
+        { name: 'Sweetheart Crochet Bunny', price: 649, img: 'image/web/bunny-sweetheart-crochet.webp', desc: 'A hand-crocheted white bunny in squishy chenille yarn, hugging a pink heart, with a little pink bow on one ear.', tags: 'rabbit white crochet handmade knit heart pink bow', size: '18 cm tall', stock: 6 },
+        { name: 'Heart Paw Bunny', price: 849, img: 'image/web/bunny-heart-paw.webp', desc: 'A fluffy white lop bunny with fuzzy pink bows by her ears and pastel heart patches on her feet.', tags: 'rabbit white lop fluffy pink bow heart paws', size: '25 cm tall', stock: 7 },
+        { name: 'Ribbon Fluff Bunny', price: 749, img: 'image/web/bunny-ribbon-fluff.webp', desc: 'A shaggy, snow-white bunny with long floppy ears, each tied with a pink satin ribbon.', tags: 'rabbit white shaggy fluffy floppy pink ribbon', size: '22 cm tall', stock: 8 },
+        { name: 'Blushing Lop Bunny', price: 899, img: 'image/web/bunny-blushing-lop.webp', desc: 'A dangly white lop bunny with extra-long pink-lined ears, rosy cheeks and shiny black eyes.', tags: 'rabbit white lop long ears pink blush', size: '30 cm tall', stock: 5 },
+        { name: 'Vintage Rose Bunny', price: 1099, img: 'image/web/bunny-vintage-rose.webp', desc: 'A vintage-style cream bunny with jointed arms and legs, dusty-pink ears and paw pads, and crinkled silk ribbons.', tags: 'rabbit cream vintage antique jointed pink ribbon', size: '28 cm tall', stock: 3 },
+        { name: 'Grumpy Lace Bunny', price: 799, img: 'image/web/bunny-grumpy-lace.webp', desc: 'An extra-fluffy white bunny with a famously grumpy face, a sheer lace collar and a pink hair clip.', tags: 'rabbit white fluffy grumpy lace collar hair clip', size: '22 cm tall', stock: 6 },
+        { name: 'Satin Bow Lop Bunny', price: 949, img: 'image/web/bunny-satin-bow-lop.webp', desc: 'A soft cream lop bunny with a ruffled white collar, a long pink satin bow and a tiny cartoon hair clip.', tags: 'rabbit cream lop ruffle collar pink satin bow hair clip', size: '26 cm tall', stock: 4 },
+        { name: 'Cotton Puff Bunny', price: 899, img: 'image/web/bunny-cotton-puff.webp', desc: 'A round, fluffy white bunny with pink-lined ears, blushing cheeks, peach paw pads and a lace ribbon.', tags: 'rabbit white fluffy round pink blush lace ribbon', size: '25 cm tall', stock: 7 },
+        { name: 'Pink Bow Snuggle Bunny', price: 849, img: 'image/web/bunny-pink-bow-snuggle.webp', desc: 'A cuddly white lop bunny with a fuzzy pink bow on her head and pink heart stitches on her feet.', tags: 'rabbit white lop fluffy pink bow heart paws', size: '25 cm tall', stock: 6 }
+    ] },
     frogs:     { name: 'Frogs',     subtitle: 'Hop into something squishy',           products: [] },
     dogs:      { name: 'Dogs',      subtitle: 'Loyal friends who never shed',         products: [] },
     foxes:     { name: 'Foxes',     subtitle: 'Fluffy tails and sly little smiles',   products: [] },
